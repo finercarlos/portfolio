@@ -17,7 +17,7 @@ es: {
   p2: 'Aquí reúno mi fotografía deportiva, las piezas que diseño para redes y los proyectos que construyo.',
   lb: 'Imagen ampliada', prev: 'Anterior', next: 'Siguiente', close: 'Cerrar', of: 'de', zoom: 'Ampliar',
   filter: 'Filtrar por deporte', dl: 'Descargar PDF', done: 'Descargado',
-  collab: 'Colaboraciones', worked: 'He trabajado con'
+  collab: 'Colaboraciones', worked: 'He trabajado con', more: 'Saber más', less: 'Ver menos', showAll: 'Ver las {n} fotos', readCV: 'Leer el CV aquí', sections: 'Secciones'
  },
  rooms: {
   fotografia: ['Fotografía', 'Competición y entrenamiento, sobre todo para Deportes UGR.'],
@@ -35,6 +35,7 @@ es: {
  cap: { d23:'Cromos de jugadores · CDU UGR', d24:'Cromos de jugadores · CDU UGR', d25:'Sorteo Sprinter × Manu Arroyo', d26:'Sorteo adidas Adizero' },
  al: {
   eyebrow: 'AbroadLink Translations · desde octubre de 2026',
+  short: 'Un sistema que convierte cada artículo del blog en vídeos con presentador IA en 6 idiomas, más Shorts y posts para LinkedIn. Hecho con Claude Code y revisado por traductores nativos.',
   lead: 'El sistema de vídeo y marketing que he construido con Claude Code. Cada artículo del blog se convierte en vídeo con presentador IA en seis idiomas, el experto graba y el resto llega hecho, y de cada vídeo salen Shorts y publicaciones para LinkedIn. Traductores nativos revisan cada pieza antes de publicarla.',
   duo: 'Hecho por Carlos y Claude Code', cover: 'Ver la infografía', coverAria: 'Ampliar la infografía del proyecto', infoAlt: 'Infografía del Proyecto Carlos × AbroadLink',
   stats: [['6','idiomas','ES · EN · FR · DE · PT · IT'],['6','canales','4 de YouTube y 2 de LinkedIn'],['25-30','vídeos a la semana','largos y Shorts']],
@@ -89,7 +90,7 @@ en: {
   p2: 'This is where I gather my sports photography, the pieces I design for social media and the projects I build.',
   lb: 'Enlarged image', prev: 'Previous', next: 'Next', close: 'Close', of: 'of', zoom: 'Enlarge',
   filter: 'Filter by sport', dl: 'Download PDF', done: 'Downloaded',
-  collab: 'Collaborations', worked: 'I have worked with'
+  collab: 'Collaborations', worked: 'I have worked with', more: 'Learn more', less: 'Show less', showAll: 'See all {n} photos', readCV: 'Read the CV here', sections: 'Sections'
  },
  rooms: {
   fotografia: ['Photography', 'Competition and training, mostly for Deportes UGR.'],
@@ -107,6 +108,7 @@ en: {
  cap: { d23:'Player cards · CDU UGR', d24:'Player cards · CDU UGR', d25:'Sprinter × Manu Arroyo giveaway', d26:'adidas Adizero giveaway' },
  al: {
   eyebrow: 'AbroadLink Translations · since October 2026',
+  short: 'A system that turns every blog article into AI-presenter videos in 6 languages, plus Shorts and LinkedIn posts. Built with Claude Code and checked by native translators.',
   lead: 'The video and marketing system I built with Claude Code. Every new blog article becomes a video with an AI presenter in six languages, the expert just records and gets the rest done for him, and every video turns into Shorts and LinkedIn posts. Native translators review each piece before it goes live.',
   duo: 'Made by Carlos and Claude Code', cover: 'View the infographic', coverAria: 'Enlarge the project infographic', infoAlt: 'Carlos × AbroadLink project infographic',
   stats: [['6','languages','ES · EN · FR · DE · PT · IT'],['6','channels','4 on YouTube and 2 on LinkedIn'],['25-30','videos a week','long-form and Shorts']],
@@ -161,7 +163,7 @@ fr: {
   p2: 'Ici, je rassemble ma photographie sportive, les visuels que je conçois pour les réseaux et les projets que je construis.',
   lb: 'Image agrandie', prev: 'Précédente', next: 'Suivante', close: 'Fermer', of: 'sur', zoom: 'Agrandir',
   filter: 'Filtrer par sport', dl: 'Télécharger le PDF', done: 'Téléchargé',
-  collab: 'Collaborations', worked: 'J’ai travaillé avec'
+  collab: 'Collaborations', worked: 'J’ai travaillé avec', more: 'En savoir plus', less: 'Voir moins', showAll: 'Voir les {n} photos', readCV: 'Lire le CV ici', sections: 'Sections'
  },
  rooms: {
   fotografia: ['Photographie', 'Compétition et entraînement, surtout pour Deportes UGR.'],
@@ -179,6 +181,7 @@ fr: {
  cap: { d23:'Cartes de joueurs · CDU UGR', d24:'Cartes de joueurs · CDU UGR', d25:'Concours Sprinter × Manu Arroyo', d26:'Concours adidas Adizero' },
  al: {
   eyebrow: 'AbroadLink Translations · depuis octobre 2026',
+  short: 'Un système qui transforme chaque article du blog en vidéos avec présentateur IA en 6 langues, plus des Shorts et des posts LinkedIn. Construit avec Claude Code et relu par des traducteurs natifs.',
   lead: 'Le système vidéo et marketing que j’ai construit avec Claude Code. Chaque nouvel article du blog devient une vidéo avec un présentateur IA en six langues, l’expert tourne et reçoit le reste tout prêt, et chaque vidéo donne des Shorts et des posts LinkedIn. Des traducteurs natifs relisent chaque pièce avant sa publication.',
   duo: 'Réalisé par Carlos et Claude Code', cover: 'Voir l’infographie', coverAria: 'Agrandir l’infographie du projet', infoAlt: 'Infographie du projet Carlos × AbroadLink',
   stats: [['6','langues','ES · EN · FR · DE · PT · IT'],['6','chaînes','4 sur YouTube et 2 sur LinkedIn'],['25-30','vidéos par semaine','formats longs et Shorts']],

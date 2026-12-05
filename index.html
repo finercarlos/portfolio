@@ -284,6 +284,61 @@ dialog#lb{border:0;padding:0;background:transparent;width:100vw;height:100vh;max
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
 @media(max-width:900px){.cv,.alh,.alf{grid-template-columns:minmax(0,1fr)}.cva{position:static}.ramas{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr)}.hero{gap:96px}.proj{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.brands{padding:16px 20px;gap:10px 20px}.brands i{display:none}.brands .big li{font-size:20px}.ramas,.stats,.edus{grid-template-columns:minmax(0,1fr)}.rama:first-child{grid-column:auto}.stat{display:flex;align-items:baseline;gap:14px}.stat p{margin:0}.gal{columns:2;column-gap:10px}.gal figure{margin-bottom:10px}.gal button{border-radius:14px}.lbw{padding:60px 12px 84px}#lbPrev,#lbNext{top:auto;bottom:16px;margin:0}.seg{display:flex}.seg a{flex:1;justify-content:center;padding:0 10px}.barr>span{display:none}}
+/* Safari does not clip composited 3D layers with overflow + border-radius: clip each layer itself */
+.cc-glass>*{border-radius:34px;-webkit-clip-path:inset(0 round 34px);clip-path:inset(0 round 34px)}
+.cc-front .cc-glass>.cc-banner{border-radius:34px 34px 0 0;-webkit-clip-path:inset(0 round 34px 34px 0 0);clip-path:inset(0 round 34px 34px 0 0)}
+/* tabs never overflow their pill */
+.seg{flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.seg::-webkit-scrollbar{display:none}
+.seg a{flex:none;white-space:nowrap}
+/* floating tab bar */
+.dock{position:fixed;z-index:40;top:calc(10px + env(safe-area-inset-top));left:50%;margin:0;transform:translate(-50%,-140%);opacity:0;transition:transform .5s cubic-bezier(.34,1.36,.4,1),opacity .3s;width:max-content;max-width:calc(100% - 24px);box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.dock.show{transform:translate(-50%,0);opacity:1}
+.dock a{min-height:38px;padding:0 15px;font-size:14px}
+#room{scroll-margin-top:76px}
+/* AbroadLink: learn more */
+.more>summary{list-style:none;display:flex;flex-wrap:wrap;gap:8px;cursor:pointer}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary .btn.o{gap:6px}
+.more>summary .btn.o svg,.cvd>summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.more[open]>summary .btn.o svg,.cvd[open]>summary svg{transform:rotate(180deg)}
+.moreb{display:grid;gap:30px;margin-top:26px;animation:fadein .4s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(-6px)}}
+.rl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+.rl li{display:grid;grid-template-columns:28px minmax(0,1fr);padding:10px 0;border-top:1px solid var(--line)}
+.rl i{grid-row:span 2;font-style:normal;font-size:12px;font-weight:600;color:var(--ink3);font-variant-numeric:tabular-nums;padding-top:3px}
+.rl b{font-size:15.5px;letter-spacing:-.01em}
+.rl span{font-size:13.5px;color:var(--ink2)}
+/* CV: full text in a disclosure on phones */
+.cvd>summary{display:none;list-style:none;gap:6px;cursor:pointer;margin-top:18px}
+.cvd>summary::-webkit-details-marker{display:none}
+.morep{display:flex;justify-content:center;margin-top:18px}
+@media(max-width:900px){
+ .hero{gap:40px;padding-bottom:36px}
+ .cva{order:-1}
+ .cvd>summary{display:inline-flex}
+ .cvd[open]>summary{margin-bottom:8px}
+}
+@media(max-width:600px){
+ .rl{grid-template-columns:minmax(0,1fr)}
+ .intro h2{font-size:32px;margin-bottom:12px}
+ .intro p{font-size:16px}
+ .intro p+p{display:none}
+ .seg{margin-top:20px}
+ .seg a{padding:0 11px;font-size:14px}
+ .seg{gap:0}
+ .brands{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:14px 18px;margin-bottom:28px;gap:0 16px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+ .brands::-webkit-scrollbar{display:none}
+ .brands>*{flex:none}
+ .brands p{font-size:11px}
+ .brands ul{flex-wrap:nowrap;gap:0 16px}
+ .brands li{white-space:nowrap;font-size:15px}
+ .brands .big li{font-size:18px}
+ .brands i{display:block;flex:none;height:20px;align-self:center}
+ .rh{margin:4px 0 16px}.rh h3{font-size:28px}
+ .al{gap:22px}
+}
+@media(max-width:380px){.seg a{padding:0 8px;font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){.blob{animation:none}.mini,.cc-flip{transition:none}}
 </style>
 </head>
@@ -329,6 +384,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-
 
 <section class="glass brands" id="brands"></section>
 
+<nav class="glass seg dock" id="dock" data-ta="sections" aria-hidden="true"></nav>
 <main id="room"></main>
 
 <footer><span>© 2026 Carlos Caballero Panadero · FINER</span><span>carlos.caballeropanadero@gmail.com</span></footer>
@@ -414,6 +470,7 @@ function paint(){
  document.getElementById('brands').innerHTML=`<p>${T.ui.collab}</p><ul class="big"><li>Gillette</li><li>PROZIS</li></ul><i></i><p>${T.ui.worked}</p><ul>${['AbroadLink Translations','Universidad de Granada','EUSA','Siesta Producciones','Juventud Atletismo Granada','Manu Arroyo'].map(x=>`<li>${x}</li>`).join('')}</ul>`;
  document.getElementById('brands').setAttribute('aria-label',T.ui.collab);
  tabs.innerHTML=ROOMS.map(id=>`<a href="#${id}" data-id="${id}">${T.rooms[id][0]}</a>`).join('');
+ document.getElementById('dock').innerHTML=tabs.innerHTML.replace(/<a /g,dockOn?'<a ':'<a tabindex="-1" ');
 }
 
 /* ── projects ── */
@@ -421,14 +478,16 @@ const projects=()=>{const A=T.al,P=T.projects,I=INFO[lang];return `<div class="p
 <article class="glass al">
 <div class="alh"><div><p class="eyebrow">${A.eyebrow}</p>
 <h4>${lang==='es'?'Proyecto':lang==='fr'?'Projet':'Project'} Carlos <em>×</em> AbroadLink</h4>
-<p class="lead">${A.lead}</p>
+<p class="lead">${A.short}</p>
 <p class="duo"><img src="assets/foto.jpg" alt="">${A.duo}</p></div>
 <button class="cover" type="button" data-k="0" aria-label="${esc(A.coverAria)}"><img src="img/abroadlink-cover-${lang}.jpg" width="1600" height="840" alt="${esc(A.infoAlt)}"><span>${A.cover}</span></button></div>
 <div class="stats">${A.stats.map(([b,p,sm])=>`<div class="stat"><b>${b}</b><p>${p}<small>${sm}</small></p></div>`).join('')}</div>
-<div><p class="sub">${A.branches}</p><div class="ramas">${A.ramas.map(([n,d,l],k)=>`<section class="rama"><i>0${k+1}</i><h5>${n}</h5><p>${d}</p><ul>${l.map(x=>`<li>${x[0]}</li>`).join('')}</ul></section>`).join('')}</div></div>
+<details class="more"><summary><span class="btn o"><span data-more>${T.ui.more}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span><a class="btn" data-dl href="al/${I[3]}" download target="_blank" rel="noopener">${DL}<span>${A.pdf}</span></a></summary>
+<div class="moreb">
+<div><p class="sub">${A.branches}</p><ol class="rl">${A.ramas.map(([n,d],k)=>`<li><i>0${k+1}</i><b>${n}</b><span>${d}</span></li>`).join('')}</ol></div>
 <div class="alf"><div><p class="sub">${A.tools}</p><div class="tags">${TOOLS.map(t=>`<span>${t}</span>`).join('')}</div></div>
-<div><p class="sub">${A.live}</p><div class="lnk w">${X(YT,A.links.channel)}${X(YT+'/shorts',A.links.shorts)}${X('https://www.youtube.com/@JoshGambinES',A.links.expert+' · ES')}${X('https://www.youtube.com/@JoshGambinEN',A.links.expert+' · EN')}${X('https://www.youtube.com/@JoshGambinFR',A.links.expert+' · FR')}${X('https://www.linkedin.com/company/18450248','LinkedIn')}${X(ABL[lang],'AbroadLink')}</div>
-<div class="lnk w" style="margin-top:10px"><a class="btn" data-dl href="al/${I[3]}" download target="_blank" rel="noopener">${DL}<span>${A.pdf}</span></a></div></div></div>
+<div><p class="sub">${A.live}</p><div class="lnk w">${X(YT,A.links.channel)}${X(YT+'/shorts',A.links.shorts)}${X('https://www.youtube.com/@JoshGambinES',A.links.expert+' · ES')}${X('https://www.youtube.com/@JoshGambinEN',A.links.expert+' · EN')}${X('https://www.youtube.com/@JoshGambinFR',A.links.expert+' · FR')}${X('https://www.linkedin.com/company/18450248','LinkedIn')}${X(ABL[lang],'AbroadLink')}</div></div></div>
+</div></details>
 </article>
 <article class="glass pj"><div class="stage"><div class="glass mini"><div class="banner"></div><div class="engrave">FINER</div><div class="ava"><img src="assets/foto.jpg" alt=""></div><b>Carlos Caballero Panadero</b><i></i><i style="width:70%"></i><i style="width:80%"></i></div></div>
 <h4>${P.card[0]}</h4><p>${P.card[1]}</p>
@@ -446,6 +505,7 @@ const SCHOOLS=[['ESIC University / EIG Education Granada',1],['Universitat de Ba
 const cv=()=>{const C=T.cv,c0=CVF.findIndex(c=>c[0]===lang);return `<div class="cv"><section class="glass cvm">
 <header class="cvh"><div><p class="eyebrow">${C.eyebrow}</p><h4>${C.h}</h4><p>${C.sub}</p></div>
 <div class="langs">${C.langs.map(([a,b])=>`<span><b>${a}</b> ${b}</span>`).join('')}</div></header>
+<details class="cvd"${wide()?' open':''}><summary class="btn o"><span>${T.ui.readCV}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
 <h5>${C.s.profile}</h5>${C.profile.map(x=>`<p>${x}</p>`).join('')}
 <h5>${C.s.exp}</h5>
 ${C.jobs.map(([t,r,l,n],k)=>{const[i,org,now]=ORGS[k];return `<div class="job"><span class="ji">${svg(i)}</span><div><div class="jt"><b>${org}${now?`<span class="now">${C.now}</span>`:''}</b><time>${t}</time></div><p class="jr">${r}</p>${ul(l)}${n?`<p class="jn">${n}</p>`:''}</div></div>`}).join('')}
@@ -453,26 +513,30 @@ ${C.jobs.map(([t,r,l,n],k)=>{const[i,org,now]=ORGS[k];return `<div class="job"><
 ${C.edu.map((l,k)=>`<div class="edu"><b>${SCHOOLS[k][0]}</b>${SCHOOLS[k][1]?`<span class="now">${C.ongoing}</span>`:''}${ul(l)}</div>`).join('')}
 <div class="edu"><b>${C.vol[0]}</b>${ul(C.vol[1])}</div></div>
 <div class="kv" style="margin-top:30px;padding-top:6px;border-top:1px solid var(--line)">${C.kv.map(([h,l])=>`<div><h5>${h}</h5>${ul(l)}</div>`).join('')}</div>
-</section>
+</details></section>
 <aside class="glass cva" aria-label="${esc(C.s.pdf)}"><div class="lseg" role="group" aria-label="${esc(C.s.pick)}">${CVF.map((c,k)=>`<button type="button" data-lang="${k}" aria-pressed="${k===c0}">${c[1]}</button>`).join('')}</div>
 <button class="cvp" type="button" data-k="${c0}" aria-label="${esc(C.s.zoom)}"><img id="cvImg" src="img/cv-${lang}.jpg" width="1131" height="1600" alt="${CVF[c0][2]}"></button>
 <a class="btn" id="cvDl" href="cv/carlos-caballero-cv-${lang}.pdf" download target="_blank" rel="noopener">${DL}<span>${T.ui.dl}</span></a>
-<ul class="cvl"><li><span>${C.s.mail}</span><a href="mailto:carlos.caballeropanadero@gmail.com">carlos.caballeropanadero@gmail.com</a></li><li><span>${C.s.phone}</span><a href="https://wa.me/${PH}" target="_blank" rel="noopener">${PHF}</a></li><li><span>LinkedIn</span><a href="https://www.linkedin.com/in/finercarlos/" target="_blank" rel="noopener">linkedin.com/in/finercarlos</a></li><li><span>Instagram</span><a href="https://instagram.com/workfiner" target="_blank" rel="noopener">@workfiner</a></li></ul></aside></div>`};
+<ul class="cvl"><li><span>${C.s.mail}</span><a href="mailto:carlos.caballeropanadero@gmail.com">carlos.caballeropanadero@gmail.com</a></li><li><span>${C.s.phone}</span><a href="https://wa.me/${PH}" target="_blank" rel="noopener">${PHF}</a></li><li><span>LinkedIn</span><a href="https://www.linkedin.com/in/finercarlos/" target="_blank" rel="noopener">linkedin.com/in/finercarlos</a></li><li><span>Instagram · ${T.ui.personal}</span><a href="https://instagram.com/finercarlos" target="_blank" rel="noopener">@finercarlos</a></li><li><span>Instagram · ${T.ui.pro}</span><a href="https://instagram.com/workfiner" target="_blank" rel="noopener">@workfiner</a></li></ul></aside></div>`};
 
 /* ── galleries and lightbox ── */
-let filt='all',cur=null,idx=0,curId='';
+let filt='all',cur=null,idx=0,curId='',allPh=false;const FIRST=12;
+const wide=()=>matchMedia('(min-width:901px)').matches;
 const gallery=id=>{const g=G[id],L=g.filter(x=>filt==='all'||x[3]===filt).map(([f,w,h])=>[f,w,h,T.alt[f]]);cur={list:L};const cap=id==='diseno';
  return (id==='fotografia'?`<div class="chips" role="group" aria-label="${esc(T.ui.filter)}">${TAGS.map(k=>`<button type="button" data-f="${k}" aria-pressed="${k===filt}">${T.tags[k]}<span>${k==='all'?g.length:g.filter(x=>x[3]===k).length}</span></button>`).join('')}</div>`:'')
- +`<div class="gal${cap?' dz':''}">${L.map(([f,w,h,a],k)=>`<figure><button type="button" data-k="${k}" aria-label="${esc(T.ui.zoom+': '+a)}"><img src="img/${f}.jpg" width="${w}" height="${h}" alt="${esc(a)}" loading="${k<6?'eager':'lazy'}" decoding="async"></button>${cap?`<figcaption>${T.cap[f]}</figcaption>`:''}</figure>`).join('')}</div>`};
+ +`<div class="gal${cap?' dz':''}">${L.map(([f,w,h,a],k)=>`<figure${id==='fotografia'&&!allPh&&k>=FIRST?' hidden':''}><button type="button" data-k="${k}" aria-label="${esc(T.ui.zoom+': '+a)}"><img src="img/${f}.jpg" width="${w}" height="${h}" alt="${esc(a)}" loading="${k<6?'eager':'lazy'}" decoding="async"></button>${cap?`<figcaption>${T.cap[f]}</figcaption>`:''}</figure>`).join('')}</div>`
+ +(id==='fotografia'&&!allPh&&L.length>FIRST?`<div class="morep"><button type="button" class="btn o" data-all>${T.ui.showAll.replace('{n}',L.length)}</button></div>`:'')};
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
 function open(k){const L=cur.list;idx=(k+L.length)%L.length;const[f,w,h,a]=L[idx];lb.classList.toggle('one',L.length<2);lb.classList.toggle('tall',h/w>1.3);lbImg.src=`img/${f}.jpg`;lbImg.alt=a;lbImg.width=w;lbImg.height=h;lbCap.textContent=L.length<2?a:`${a} · ${idx+1} ${T.ui.of} ${L.length}`;if(!lb.open)lb.showModal()}
 let dlr=null;window.claude?.use?.('downloads').then(d=>{dlr=d}).catch(()=>{});
 room.addEventListener('click',e=>{
- const c=e.target.closest('[data-f]');if(c){filt=c.dataset.f;show(curId,true);return}
+ const c=e.target.closest('[data-f]');if(c){filt=c.dataset.f;allPh=false;show(curId,true);return}
+ const all=e.target.closest('[data-all]');if(all){allPh=true;room.querySelectorAll('.gal figure[hidden]').forEach(f=>f.hidden=false);all.parentElement.remove();return}
  const dl=e.target.closest('#cvDl,[data-dl]');
  if(dl&&dlr){e.preventDefault();const f=dl.getAttribute('href'),t=dl.lastChild,o=t.textContent;fetch(f).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(data=>dlr.save({filename:f.split('/').pop(),data})).then(()=>{t.textContent=T.ui.done;setTimeout(()=>t.textContent=o,2200)}).catch(err=>{if(err&&err.code==='declined')return;location.href=f});return}
  const lg=e.target.closest('[data-lang]');if(lg){const k=+lg.dataset.lang,[l,,a]=CVF[k];room.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x===lg));const im=document.getElementById('cvImg');im.src=`img/cv-${l}.jpg`;im.alt=a;im.parentElement.dataset.k=k;document.getElementById('cvDl').href=`cv/carlos-caballero-cv-${l}.pdf`;return}
  const b=e.target.closest('[data-k]');if(b)open(+b.dataset.k)});
+room.addEventListener('toggle',e=>{const d=e.target;if(d.classList?.contains('more')){const l=d.querySelector('[data-more]');if(l)l.textContent=d.open?T.ui.less:T.ui.more}},true);
 document.getElementById('lbPrev').addEventListener('click',()=>open(idx-1));
 document.getElementById('lbNext').addEventListener('click',()=>open(idx+1));
 document.getElementById('lbClose').addEventListener('click',()=>lb.close());
@@ -485,8 +549,8 @@ lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Mat
 let ro;
 function fit(){const s=document.getElementById('sig');if(!s)return;const w=s.parentElement.clientWidth-36,z=Math.min(1,w/564);s.style.transform=`scale(${z})`;s.style.height=(s.firstElementChild.offsetHeight*z)+'px'}
 function show(id,keepFilter){
- id=ROOMS.includes(id)?id:ROOMS[0];if(!keepFilter&&id!==curId)filt='all';curId=id;
- tabs.querySelectorAll('a').forEach(a=>a.dataset.id===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ id=ROOMS.includes(id)?id:ROOMS[0];if(!keepFilter&&id!==curId){filt='all';allPh=false}curId=id;
+ document.querySelectorAll('#tabs a,#dock a').forEach(a=>a.dataset.id===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const I=INFO[lang];
  cur=G[id]?null:id==='proyectos'?{list:[[I[0],I[1],I[2],T.al.infoAlt]]}:{list:CVF.map(([l,,a])=>['cv-'+l,1131,1600,a])};
  room.innerHTML=`<div class="rh"><h3>${T.rooms[id][0]}</h3><p>${T.rooms[id][1]}</p></div>`+(G[id]?gallery(id):id==='cv'?cv():projects());
@@ -495,8 +559,16 @@ function show(id,keepFilter){
 }
 const route=()=>show(location.hash.slice(1));
 function setLang(l){if(!TX[l]||l===lang)return;lang=l;T=TX[l];try{localStorage.setItem('lang',l)}catch(e){}paint();show(curId,true)}
+/* ── tabs: a floating copy appears when the main tabs scroll out of view; tapping a tab shows its section ── */
+const dock=document.getElementById('dock');
+let dockOn=null,dockRaf=0;
+function dockCheck(){dockRaf=0;const on=tabs.getBoundingClientRect().bottom<0;if(on===dockOn)return;dockOn=on;dock.classList.toggle('show',on);dock.setAttribute('aria-hidden',!on);dock.querySelectorAll('a').forEach(a=>a.tabIndex=on?0:-1)}
+addEventListener('scroll',()=>{if(!dockRaf)dockRaf=requestAnimationFrame(dockCheck)},{passive:true});addEventListener('resize',dockCheck);dockCheck();
+const goRoom=()=>setTimeout(()=>{const y=room.getBoundingClientRect().top+scrollY-76;if(Math.abs(scrollY-y)>4)scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},0);
+tabs.addEventListener('click',e=>{if(e.target.closest('a'))goRoom()});
+dock.addEventListener('click',e=>{if(e.target.closest('a'))goRoom()});
 document.getElementById('lsw').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)setLang(b.dataset.l)});
-document.querySelector('[data-cv]').addEventListener('click',()=>setTimeout(()=>room.scrollIntoView({behavior:'smooth',block:'start'}),0));
+document.querySelector('[data-cv]').addEventListener('click',goRoom);
 
 /* ── calling card: flip, QR, 3D tilt (same behaviour as finercarlos.github.io/card) ── */
 const flipper=document.getElementById('flipper'),front=flipper.querySelector('.cc-front'),back=flipper.querySelector('.cc-back');
