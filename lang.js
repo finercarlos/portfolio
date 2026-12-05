@@ -17,7 +17,7 @@ es: {
   p2: 'Aquí reúno mi fotografía deportiva, las piezas que diseño para redes y los proyectos que construyo.',
   lb: 'Imagen ampliada', prev: 'Anterior', next: 'Siguiente', close: 'Cerrar', of: 'de', zoom: 'Ampliar',
   filter: 'Filtrar por deporte', dl: 'Descargar PDF', done: 'Descargado',
-  collab: 'Colaboraciones', worked: 'He trabajado con', more: 'Saber más', less: 'Ver menos', showAll: 'Ver las {n} fotos', readCV: 'Leer el CV aquí', sections: 'Secciones'
+  collab: 'Colaboraciones', worked: 'He trabajado con', more: 'Saber más', less: 'Ver menos', showAll: 'Ver las {n} fotos', readCV: 'Leer el CV aquí', preview: 'Ver la vista previa', pdfH: 'CV en PDF', sections: 'Secciones'
  },
  rooms: {
   fotografia: ['Fotografía', 'Competición y entrenamiento, sobre todo para Deportes UGR.'],
@@ -90,7 +90,7 @@ en: {
   p2: 'This is where I gather my sports photography, the pieces I design for social media and the projects I build.',
   lb: 'Enlarged image', prev: 'Previous', next: 'Next', close: 'Close', of: 'of', zoom: 'Enlarge',
   filter: 'Filter by sport', dl: 'Download PDF', done: 'Downloaded',
-  collab: 'Collaborations', worked: 'I have worked with', more: 'Learn more', less: 'Show less', showAll: 'See all {n} photos', readCV: 'Read the CV here', sections: 'Sections'
+  collab: 'Collaborations', worked: 'I have worked with', more: 'Learn more', less: 'Show less', showAll: 'See all {n} photos', readCV: 'Read the CV here', preview: 'See the preview', pdfH: 'CV as PDF', sections: 'Sections'
  },
  rooms: {
   fotografia: ['Photography', 'Competition and training, mostly for Deportes UGR.'],
@@ -163,7 +163,7 @@ fr: {
   p2: 'Ici, je rassemble ma photographie sportive, les visuels que je conçois pour les réseaux et les projets que je construis.',
   lb: 'Image agrandie', prev: 'Précédente', next: 'Suivante', close: 'Fermer', of: 'sur', zoom: 'Agrandir',
   filter: 'Filtrer par sport', dl: 'Télécharger le PDF', done: 'Téléchargé',
-  collab: 'Collaborations', worked: 'J’ai travaillé avec', more: 'En savoir plus', less: 'Voir moins', showAll: 'Voir les {n} photos', readCV: 'Lire le CV ici', sections: 'Sections'
+  collab: 'Collaborations', worked: 'J’ai travaillé avec', more: 'En savoir plus', less: 'Voir moins', showAll: 'Voir les {n} photos', readCV: 'Lire le CV ici', preview: 'Voir l’aperçu', pdfH: 'CV en PDF', sections: 'Sections'
  },
  rooms: {
   fotografia: ['Photographie', 'Compétition et entraînement, surtout pour Deportes UGR.'],
