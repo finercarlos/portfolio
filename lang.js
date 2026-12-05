@@ -11,7 +11,7 @@ es: {
   cardAria: 'Tarjeta de contacto', showQR: 'Mostrar código QR', back: 'Volver a la tarjeta', qrAria: 'Código QR',
   viewCV: 'Ver mi CV', wa: 'Hola Carlos! He visto tu portfolio.', scan: 'Escanéame', scanSub: 'para guardar mi contacto',
   hint: 'Mueve el cursor · Haz clic para girar', hintTouch: 'Toca para girar',
-  email: 'Email', call: 'Llamar', via: 'a través de',
+  email: 'Email', call: 'Llamar', via: 'a través de', save: 'Guardar contacto', saveShort: 'Guardar', saved: 'Guardado ✓', chooseAccount: 'Elige una cuenta', personal: 'Personal', pro: 'Profesional',
   h2: 'Fotografía, contenido y marketing digital.',
   p1: 'Hago fotografía, contenido y retransmisiones en streaming para Deportes UGR, y contenido con IA y marketing digital en AbroadLink Translations.',
   p2: 'Aquí reúno mi fotografía deportiva, las piezas que diseño para redes y los proyectos que construyo.',
@@ -65,7 +65,7 @@ es: {
   jobs: [
    ['Oct 2026 – actualidad','Digital Marketing &amp; AI Content Specialist',['Vídeo con IA para 4 canales de YouTube y 2 de LinkedIn en 6 idiomas: 25-30 vídeos y Shorts a la semana','Producción automatizada (blog → vídeo → Shorts) creada con Claude Code, HeyGen y DaVinci Resolve','Sistema de KPIs del vídeo al cliente y validación por nativos']],
    ['2023 – actualidad','Social media y producción audiovisual',['Dossier de candidatura de la UGR para los EUSA Games 2028/30 (2024)','Contenido en redes para las cuentas oficiales @deportesugr, @cduniversidadgranada, @eusaunisport y @eusabeach, y sus webs (2023-2025)','Streaming de eventos deportivos y ruedas de prensa','Fotografía deportiva y urbana, y piezas audiovisuales para campañas digitales'],'Eventos cubiertos: CAUs 2024, EUSA Beach Sports 2025, Superliga 2 de Voleibol y CEUs 2026'],
-   ['2020 – actualidad','Creador de contenido e influencer marketing',['Influencer marketing: representación y gestión de la marca personal de @manuarroyo6 (2024-2025)','Diseño gráfico, foto deportiva y contenido para redes y marcas','Desarrollo de mi marca personal como creador de contenido'],'He colaborado con Gillette, PROZIS y más marcas · @workfiner'],
+   ['2020 – actualidad','Creador de contenido e influencer marketing',['Influencer marketing: representación y gestión de la marca personal de @manuarroyo6 (2024-2025)','Diseño gráfico, foto deportiva y contenido para redes y marcas: <b>@workfiner</b>','Desarrollo de mi marca personal como creador de contenido'],'He colaborado con Gillette, PROZIS y más marcas · @finercarlos'],
    ['2019 – 2026','Monitor y diseño de marca',['Monitor de atletismo (2019-2021)','Rebranding: logotipo, identidad visual y equipación (2026)']]
   ],
   edu: [['Máster en Marketing Digital (2026-2027)'],['Diploma Profesional en Marketing Digital, Patrocinio y Comunicación en el Deporte (2025-2026)','Certificate in Social Media in Sports (2025-2026)'],['Grado en Comunicación Audiovisual (2021-2024)'],['Doble Grado en Comunicación Digital + Comunicación (2020-2021)'],['Publicidad en Redes Sociales (2026)','Storytelling en el Marketing Digital (2026)']],
@@ -83,7 +83,7 @@ en: {
   cardAria: 'Contact card', showQR: 'Show QR code', back: 'Back to card', qrAria: 'QR code',
   viewCV: 'View my CV', wa: 'Hi Carlos! I saw your portfolio.', scan: 'Scan me', scanSub: 'to save my contact',
   hint: 'Move your cursor · Click to flip', hintTouch: 'Tap to flip',
-  email: 'Email', call: 'Call', via: 'via',
+  email: 'Email', call: 'Call', via: 'via', save: 'Save contact', saveShort: 'Save', saved: 'Saved ✓', chooseAccount: 'Choose an account', personal: 'Personal', pro: 'Professional',
   h2: 'Photography, content and digital marketing.',
   p1: 'I shoot photos, create content and live-stream for Deportes UGR, and I make AI content and digital marketing at AbroadLink Translations.',
   p2: 'This is where I gather my sports photography, the pieces I design for social media and the projects I build.',
@@ -137,7 +137,7 @@ en: {
   jobs: [
    ['Oct 2026 – present','Digital Marketing &amp; AI Content Specialist',['AI video for 4 YouTube channels and 2 LinkedIn pages in 6 languages: 25–30 videos and Shorts a week','Automated pipeline (blog → video → Shorts) built with Claude Code, HeyGen and DaVinci Resolve','KPI system from video to client, and native-speaker validation']],
    ['2023 – present','Social media &amp; audiovisual production',['University of Granada bid dossier for the EUSA Games 2028/30 (2024)','Content for the official accounts @deportesugr, @cduniversidadgranada, @eusaunisport and @eusabeach, and their websites (2023-2025)','Live streaming of sporting events and press conferences','Sports and urban photography, and audiovisual content for digital campaigns'],'Events covered: CAUs 2024, EUSA Beach Sports 2025, Superliga 2 Volleyball and CEUs 2026'],
-   ['2020 – present','Content creator &amp; influencer marketing',['Influencer marketing: representation and personal brand management for @manuarroyo6 (2024-2025)','Graphic design, sports photography and content for social media and brands','Building my own personal brand as a content creator'],'I have worked with Gillette, PROZIS and more brands · @workfiner'],
+   ['2020 – present','Content creator &amp; influencer marketing',['Influencer marketing: representation and personal brand management for @manuarroyo6 (2024-2025)','Graphic design, sports photography and content for social media and brands: <b>@workfiner</b>','Building my own personal brand as a content creator'],'I have worked with Gillette, PROZIS and more brands · @finercarlos'],
    ['2019 – 2026','Coach &amp; brand design',['Athletics coach (2019-2021)','Rebranding: logo, visual identity and kit (2026)']]
   ],
   edu: [['Master’s Degree in Digital Marketing (2026-2027)'],['Professional Diploma in Digital Marketing, Sponsorship and Communication in Sports (2025-2026)','Certificate in Social Media in Sports (2025-2026)'],['Bachelor’s Degree in Audiovisual Communication (2021-2024)'],['Double Bachelor’s Degree in Digital Communication + Communication (2020-2021)'],['Social Media Advertising (2026)','Storytelling in Digital Marketing (2026)']],
@@ -155,7 +155,7 @@ fr: {
   cardAria: 'Carte de contact', showQR: 'Afficher le QR code', back: 'Revenir à la carte', qrAria: 'QR code',
   viewCV: 'Voir mon CV', wa: 'Bonjour Carlos ! J’ai vu ton portfolio.', scan: 'Scannez-moi', scanSub: 'pour enregistrer mon contact',
   hint: 'Bougez le curseur · Cliquez pour retourner', hintTouch: 'Touchez pour retourner',
-  email: 'E-mail', call: 'Appeler', via: 'via',
+  email: 'E-mail', call: 'Appeler', via: 'via', save: 'Enregistrer', saveShort: 'Enregistrer', saved: 'Enregistré ✓', chooseAccount: 'Choisir un compte', personal: 'Personnel', pro: 'Professionnel',
   h2: 'Photographie, contenu et marketing digital.',
   p1: 'Je fais de la photo, du contenu et des retransmissions en direct pour Deportes UGR, et du contenu IA et du marketing digital chez AbroadLink Translations.',
   p2: 'Ici, je rassemble ma photographie sportive, les visuels que je conçois pour les réseaux et les projets que je construis.',
@@ -209,7 +209,7 @@ fr: {
   jobs: [
    ['Oct. 2026 – aujourd’hui','Digital Marketing &amp; AI Content Specialist',['Vidéo IA pour 4 chaînes YouTube et 2 pages LinkedIn en 6 langues : 25 à 30 vidéos et Shorts par semaine','Production automatisée (blog → vidéo → Shorts) créée avec Claude Code, HeyGen et DaVinci Resolve','Système de KPI de la vidéo au client et validation native']],
    ['2023 – aujourd’hui','Social media et production audiovisuelle',['Dossier de candidature de l’Université de Grenade aux EUSA Games 2028/30 (2024)','Contenu pour les comptes officiels @deportesugr, @cduniversidadgranada, @eusaunisport et @eusabeach, et leurs sites web (2023-2025)','Streaming d’événements sportifs et de conférences de presse','Photographie sportive et urbaine, et contenus audiovisuels pour des campagnes digitales'],'Événements couverts : CAUs 2024, EUSA Beach Sports 2025, Superliga 2 de volley-ball et CEUs 2026'],
-   ['2020 – aujourd’hui','Créateur de contenu et marketing d’influence',['Marketing d’influence : représentation et gestion de la marque personnelle de @manuarroyo6 (2024-2025)','Graphisme, photo sportive et contenu pour les réseaux et les marques','Développement de ma marque de créateur de contenu'],'J’ai collaboré avec Gillette, PROZIS et d’autres marques · @workfiner'],
+   ['2020 – aujourd’hui','Créateur de contenu et marketing d’influence',['Marketing d’influence : représentation et gestion de la marque personnelle de @manuarroyo6 (2024-2025)','Graphisme, photo sportive et contenu pour les réseaux et les marques : <b>@workfiner</b>','Développement de ma marque de créateur de contenu'],'J’ai collaboré avec Gillette, PROZIS et d’autres marques · @finercarlos'],
    ['2019 – 2026','Entraîneur et design de marque',['Entraîneur d’athlétisme (2019-2021)','Rebranding : logo, identité visuelle et tenue sportive (2026)']]
   ],
   edu: [['Master en Marketing Digital (2026-2027)'],['Diplôme professionnel en Marketing Digital, Sponsoring et Communication dans le Sport (2025-2026)','Certificate in Social Media in Sports (2025-2026)'],['Licence en Communication Audiovisuelle (2021-2024)'],['Double licence en Communication Digitale + Communication (2020-2021)'],['Publicité sur les réseaux sociaux (2026)','Storytelling en Marketing Digital (2026)']],
