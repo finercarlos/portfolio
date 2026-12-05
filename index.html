@@ -141,9 +141,13 @@ p{margin:0}
 .brands ul{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px;list-style:none;margin:0;padding:0}
 .brands .bc{border-right:1px solid var(--line);padding-right:34px}
 .brands .big li{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.1}
-.brands .big{align-items:center;gap:14px 30px}
-.brands .lg{display:block;height:30px;width:auto;filter:brightness(0)}
-.brands .lg.pz{height:21px}
+.brands .big{align-items:center}
+.brands .lg{display:block;width:auto;filter:brightness(0)}
+.brands .gl{height:22px}.brands .pz{height:15px}
+.brands .abl{height:38px}.brands .ug{height:46px}.brands .eu{height:22px}
+.brands .wall{align-items:center;gap:14px 30px}
+.brands .tx{font-size:15px;font-weight:650;letter-spacing:-.015em;color:var(--ink);line-height:1.15}
+.brands .big{gap:14px 26px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brands .lg{filter:none}}
 :root[data-theme=dark] .brands .lg{filter:none}
 .brands .pills{gap:8px}
@@ -340,9 +344,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-
  .brands{grid-template-columns:minmax(0,1fr);margin-bottom:28px}
  .brands>div{padding:16px 18px}
  .brands .bc{border-right:0;border-bottom:1px solid var(--line);padding-right:18px}
- .brands .big{flex-wrap:nowrap;gap:26px}
- .brands .lg{height:26px}
- .brands .lg.pz{height:18px}
+ .brands .big{flex-wrap:nowrap;gap:24px}
+ .brands .wall{gap:14px 22px}
+ .brands .abl{height:34px}.brands .ug{height:42px}.brands .eu{height:20px}
+ .brands .tx{font-size:14px}
  .brands p{font-size:11px}
  .brands .pills{gap:7px}
  .brands .pills li{font-size:13px;padding:6px 11px}
@@ -487,7 +492,8 @@ function paint(){
   if(i==='whatsapp')u='https://wa.me/'+PH+'?text='+encodeURIComponent(T.ui.wa);
   return `<li><a href="${u}"${u.startsWith('http')?' target="_blank" rel="noopener"':''}>${svg(i)}${T.ui[l]||l}</a></li>`;}).join('');
  fitSave();
- document.getElementById('brands').innerHTML=`<div class="bc"><p>${T.ui.collab}</p><ul class="big"><li><img class="lg" src="assets/logos/gillette.png" width="496" height="120" alt="Gillette"></li><li><img class="lg pz" src="assets/logos/prozis.png" width="893" height="120" alt="PROZIS"></li></ul></div><div class="bw"><p>${T.ui.worked}</p><ul class="pills">${['AbroadLink Translations','Universidad de Granada','EUSA','Siesta Producciones','Juventud Atletismo Granada','Manu Arroyo'].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ const LG=(f,w,h,alt,c='')=>`<li><img class="lg${c}" src="assets/logos/${f}.png" width="${w}" height="${h}" alt="${alt}"></li>`;
+ document.getElementById('brands').innerHTML=`<div class="bc"><p>${T.ui.collab}</p><ul class="big">${LG('gillette',496,120,'Gillette',' gl')}${LG('prozis',893,120,'PROZIS',' pz')}</ul></div><div class="bw"><p>${T.ui.worked}</p><ul class="wall">${LG('abroadlink',230,160,'AbroadLink Translations',' abl')}${LG('ugr',212,200,'Universidad de Granada',' ug')}${LG('eusa',594,120,'EUSA · University Sports Europe',' eu')}<li class="tx">Siesta Producciones</li><li class="tx">Juventud Atletismo Granada</li><li class="tx">Manu Arroyo</li></ul></div>`;
  document.getElementById('brands').setAttribute('aria-label',T.ui.collab);
  tabs.innerHTML=ROOMS.map(id=>`<a href="#${id}" data-id="${id}">${T.rooms[id][0]}</a>`).join('');
  document.getElementById('dock').innerHTML=tabs.innerHTML.replace(/<a /g,dockOn?'<a ':'<a tabindex="-1" ');
