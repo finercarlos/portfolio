@@ -284,7 +284,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-
         <ul class="cc-acts" id="acts"></ul>
         <div class="cc-cta">
           <a class="cc-save" href="#cv" data-cv><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4.5 4.5v10.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M13.5 3.5V8h5M8.5 12.5h7M8.5 16h5"/></svg><span data-t="viewCV"></span></a>
-          <a class="cc-wa" id="wa" href="https://wa.me/34608544136" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.3a8.5 8.5 0 1 1 15.7-4.4z"/><path class="ph" d="M9.4 8.2c-.6.5-.8 1.6.1 3.1.9 1.5 2.3 2.7 3.9 3.1 1 .2 1.8-.2 2-1l-1.7-1.1-.9.7c-.9-.4-1.7-1.2-2.1-2.1l.7-.9-1.1-1.7c-.3-.1-.6-.1-.9-.1z"/></svg></a>
+          <a class="cc-wa" id="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.3a8.5 8.5 0 1 1 15.7-4.4z"/><path class="ph" d="M9.4 8.2c-.6.5-.8 1.6.1 3.1.9 1.5 2.3 2.7 3.9 3.1 1 .2 1.8-.2 2-1l-1.7-1.1-.9.7c-.9-.4-1.7-1.2-2.1-2.1l.7-.9-1.1-1.7c-.3-.1-.6-.1-.9-.1z"/></svg></a>
         </div>
       </section>
       <section class="cc-face cc-back" data-ta="qrAria" aria-hidden="true">
@@ -324,7 +324,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-
 </table><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin-top:14px;color:inherit;">
 <tr><td align="center" style="border:1px solid rgba(142,142,147,.45);border-radius:16px;padding:9px 14px;font-size:13px;white-space:nowrap;">&#128233;&nbsp; <span style="color:#737378;">carlos.caballeropanadero@gmail.com</span></td></tr>
 <tr><td style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>
-<tr><td align="center" style="border:1px solid rgba(142,142,147,.45);border-radius:16px;padding:9px 14px;font-size:13px;white-space:nowrap;">&#128242;&nbsp; <span style="color:#737378;">+34 608 54 41 36</span></td></tr>
+<tr><td align="center" style="border:1px solid rgba(142,142,147,.45);border-radius:16px;padding:9px 14px;font-size:13px;white-space:nowrap;">&#128242;&nbsp; <span style="color:#737378;" data-ph></span></td></tr>
 </table></td></tr></table></template>
 
 <script src="lib/qrcode.js"></script>
@@ -357,7 +357,9 @@ const ROLES=[
  {i:'work',t:'Digital Marketing & AI Content Specialist',o:[['AbroadLink Translations','https://abroadlink.com/']]},
  {i:'camera',t:'Content Creation, Photography & Streaming',o:[['Deportes UGR','https://deportes.ugr.es/'],['Ebone','https://ebone.es/']],j:'via'},
  {i:'study',t:"Master's Student in Digital Marketing",o:[['ESIC University','https://www.esic.edu/'],['EIG Education','https://esgerencia.com/']]}];
-const ACTS=[['email','email','mailto:carlos.caballeropanadero@gmail.com'],['phone','call','tel:+34608544136'],['linkedin','LinkedIn','https://www.linkedin.com/in/finercarlos/'],['instagram','Instagram','https://instagram.com/workfiner']];
+/* phone number is assembled at runtime so it never appears as plain text in the page source */
+const PH=[...'63144580643'].reverse().join(''),PHF='+'+PH.replace(/^(\d\d)(\d{3})(\d\d)(\d\d)(\d\d)$/,'$1 $2 $3 $4 $5');
+const ACTS=[['email','email','mailto:carlos.caballeropanadero@gmail.com'],['phone','call','tel:+'+PH],['linkedin','LinkedIn','https://www.linkedin.com/in/finercarlos/'],['instagram','Instagram','https://instagram.com/workfiner']];
 const G={
  fotografia:[['p36',1500,1000,'vp'],['p12',1060,1500,'at'],['p01',1500,1000,'eq'],['p37',1000,1500,'vp'],['p07',1000,1500,'at'],['p34',1000,1500,'vp'],['p02',1000,1500,'eq'],['p08',1000,1500,'at'],['p44',1000,1500,'vp'],['p05',1000,1500,'at'],['p04',1500,1000,'eq'],['p39',1000,1500,'vp'],['p13',1000,1500,'at'],['p18',1000,1500,'vp'],['p38',1000,1500,'vp'],['p10',1000,1500,'at'],['p21',1206,792,'eq'],['p42',1000,1500,'vp'],['p11',1000,1500,'at'],['p35',1000,1500,'vp'],['p15',986,1500,'at'],['p43',1000,1500,'vp'],['p19',1000,1500,'vp'],['p27',1000,1500,'at'],['p41',1500,1000,'vp'],['p09',1000,1500,'at'],['p33',1000,1500,'vp'],['p28',1200,1500,'at'],['p40',1000,1500,'vp'],['p14',1000,1500,'at'],['p45',1500,1000,'vp'],['p20',1000,1500,'vp'],['p32',1000,1500,'eq']],
  arte:[['p22',1206,788],['p03',1000,1500],['p29',1000,1500],['p16',1000,1500],['p30',1000,1500],['p06',1000,1500],['p31',1500,704]],
@@ -379,7 +381,7 @@ function paint(){
  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',T.ui[e.dataset.ta]));
  document.querySelectorAll('#lsw [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
  document.getElementById('hint').textContent=matchMedia('(hover: none)').matches?T.ui.hintTouch:T.ui.hint;
- document.getElementById('wa').href='https://wa.me/34608544136?text='+encodeURIComponent(T.ui.wa);
+ document.getElementById('wa').href='https://wa.me/'+PH+'?text='+encodeURIComponent(T.ui.wa);
  document.getElementById('roles').innerHTML=ROLES.map(r=>`<li><span class="cc-ic">${svg(r.i)}</span><div><p class="cc-rt">${r.t}</p><p class="cc-ro">${r.o.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(` <span class="plus">${r.j?T.ui.via:'+'}</span> `)}</p></div></li>`).join('');
  document.getElementById('acts').innerHTML=ACTS.map(([i,l,u])=>`<li><a href="${u}"${u.startsWith('http')?' target="_blank" rel="noopener"':''}>${svg(i)}${T.ui[l]||l}</a></li>`).join('');
  document.getElementById('brands').innerHTML=`<p>${T.ui.collab}</p><ul class="big"><li>Gillette</li><li>PROZIS</li></ul><i></i><p>${T.ui.worked}</p><ul>${['AbroadLink Translations','Universidad de Granada','EUSA','Siesta Producciones','Juventud Atletismo Granada','Manu Arroyo'].map(x=>`<li>${x}</li>`).join('')}</ul>`;
@@ -428,7 +430,7 @@ ${C.edu.map((l,k)=>`<div class="edu"><b>${SCHOOLS[k][0]}</b>${SCHOOLS[k][1]?`<sp
 <aside class="glass cva" aria-label="${esc(C.s.pdf)}"><div class="lseg" role="group" aria-label="${esc(C.s.pick)}">${CVF.map((c,k)=>`<button type="button" data-lang="${k}" aria-pressed="${k===c0}">${c[1]}</button>`).join('')}</div>
 <button class="cvp" type="button" data-k="${c0}" aria-label="${esc(C.s.zoom)}"><img id="cvImg" src="img/cv-${lang}.jpg" width="1131" height="1600" alt="${CVF[c0][2]}"></button>
 <a class="btn" id="cvDl" href="cv/carlos-caballero-cv-${lang}.pdf" download target="_blank" rel="noopener">${DL}<span>${T.ui.dl}</span></a>
-<ul class="cvl"><li><span>${C.s.mail}</span><a href="mailto:carlos.caballeropanadero@gmail.com">carlos.caballeropanadero@gmail.com</a></li><li><span>${C.s.phone}</span><a href="https://wa.me/34608544136" target="_blank" rel="noopener">+34 608 54 41 36</a></li><li><span>LinkedIn</span><a href="https://www.linkedin.com/in/finercarlos/" target="_blank" rel="noopener">linkedin.com/in/finercarlos</a></li><li><span>Instagram</span><a href="https://instagram.com/workfiner" target="_blank" rel="noopener">@workfiner</a></li></ul></aside></div>`};
+<ul class="cvl"><li><span>${C.s.mail}</span><a href="mailto:carlos.caballeropanadero@gmail.com">carlos.caballeropanadero@gmail.com</a></li><li><span>${C.s.phone}</span><a href="https://wa.me/${PH}" target="_blank" rel="noopener">${PHF}</a></li><li><span>LinkedIn</span><a href="https://www.linkedin.com/in/finercarlos/" target="_blank" rel="noopener">linkedin.com/in/finercarlos</a></li><li><span>Instagram</span><a href="https://instagram.com/workfiner" target="_blank" rel="noopener">@workfiner</a></li></ul></aside></div>`};
 
 /* ── galleries and lightbox ── */
 let filt='all',cur=null,idx=0,curId='';
@@ -462,7 +464,7 @@ function show(id,keepFilter){
  cur=G[id]?null:id==='proyectos'?{list:[[I[0],I[1],I[2],T.al.infoAlt]]}:{list:CVF.map(([l,,a])=>['cv-'+l,1131,1600,a])};
  room.innerHTML=`<div class="rh"><h3>${T.rooms[id][0]}</h3><p>${T.rooms[id][1]}</p></div>`+(G[id]?gallery(id):id==='cv'?cv():projects());
  const s=document.getElementById('sig');
- if(s){s.appendChild(document.getElementById('sigTpl').content.cloneNode(true));ro?.disconnect();ro=new ResizeObserver(fit);ro.observe(s.parentElement);s.querySelector('img').addEventListener('load',fit)}
+ if(s){s.appendChild(document.getElementById('sigTpl').content.cloneNode(true));s.querySelector('[data-ph]').textContent=PHF;ro?.disconnect();ro=new ResizeObserver(fit);ro.observe(s.parentElement);s.querySelector('img').addEventListener('load',fit)}
 }
 const route=()=>show(location.hash.slice(1));
 function setLang(l){if(!TX[l]||l===lang)return;lang=l;T=TX[l];try{localStorage.setItem('lang',l)}catch(e){}paint();show(curId,true)}
