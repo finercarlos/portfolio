@@ -148,6 +148,10 @@ p{margin:0}
 .brands .wall{align-items:center;gap:14px 30px}
 .brands .tx{font-size:15px;font-weight:650;letter-spacing:-.015em;color:var(--ink);line-height:1.15}
 .brands .big{gap:14px 26px}
+.brands .lock{display:flex;align-items:center;gap:9px}
+.brands .jag{height:34px}
+.brands .lock .tx{font-size:13px;line-height:1.1}
+.brands .ma{font-size:17px;font-weight:850;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;transform:skewX(-4deg)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brands .lg{filter:none}}
 :root[data-theme=dark] .brands .lg{filter:none}
 .brands .pills{gap:8px}
@@ -348,6 +352,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-
  .brands .wall{gap:14px 22px}
  .brands .abl{height:34px}.brands .ug{height:42px}.brands .eu{height:20px}
  .brands .tx{font-size:14px}
+ .brands .jag{height:30px}
+ .brands .lock .tx{font-size:12.5px}
+ .brands .ma{font-size:16px}
  .brands p{font-size:11px}
  .brands .pills{gap:7px}
  .brands .pills li{font-size:13px;padding:6px 11px}
@@ -493,7 +500,7 @@ function paint(){
   return `<li><a href="${u}"${u.startsWith('http')?' target="_blank" rel="noopener"':''}>${svg(i)}${T.ui[l]||l}</a></li>`;}).join('');
  fitSave();
  const LG=(f,w,h,alt,c='')=>`<li><img class="lg${c}" src="assets/logos/${f}.png" width="${w}" height="${h}" alt="${alt}"></li>`;
- document.getElementById('brands').innerHTML=`<div class="bc"><p>${T.ui.collab}</p><ul class="big">${LG('gillette',496,120,'Gillette',' gl')}${LG('prozis',893,120,'PROZIS',' pz')}</ul></div><div class="bw"><p>${T.ui.worked}</p><ul class="wall">${LG('abroadlink',230,160,'AbroadLink Translations',' abl')}${LG('ugr',212,200,'Universidad de Granada',' ug')}${LG('eusa',594,120,'EUSA · University Sports Europe',' eu')}<li class="tx">Siesta Producciones</li><li class="tx">Juventud Atletismo Granada</li><li class="tx">Manu Arroyo</li></ul></div>`;
+ document.getElementById('brands').innerHTML=`<div class="bc"><p>${T.ui.collab}</p><ul class="big">${LG('gillette',496,120,'Gillette',' gl')}${LG('prozis',893,120,'PROZIS',' pz')}</ul></div><div class="bw"><p>${T.ui.worked}</p><ul class="wall">${LG('abroadlink',230,160,'AbroadLink Translations',' abl')}${LG('ugr',212,200,'Universidad de Granada',' ug')}${LG('eusa',594,120,'EUSA · University Sports Europe',' eu')}<li class="tx">Siesta Producciones</li><li class="lock"><img class="lg jag" src="assets/logos/jag.png" width="292" height="200" alt=""><span class="tx">Juventud Atletismo<br>Granada</span></li><li class="tx ma">Manu Arroyo</li></ul></div>`;
  document.getElementById('brands').setAttribute('aria-label',T.ui.collab);
  tabs.innerHTML=ROOMS.map(id=>`<a href="#${id}" data-id="${id}">${T.rooms[id][0]}</a>`).join('');
  document.getElementById('dock').innerHTML=tabs.innerHTML.replace(/<a /g,dockOn?'<a ':'<a tabindex="-1" ');
