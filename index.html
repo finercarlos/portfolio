@@ -135,23 +135,27 @@ p{margin:0}
 .lsw{display:flex;gap:2px;padding:3px;border-radius:99px}
 .lsw button{min-width:40px;min-height:32px;border:0;border-radius:99px;background:transparent;font-family:inherit;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--ink2);cursor:pointer;position:relative;z-index:1}
 .lsw button[aria-pressed=true]{color:var(--ink);background:light-dark(#fff,rgba(255,255,255,.14));box-shadow:0 2px 8px -2px var(--sh)}
-.brands{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0;padding:0;border-radius:24px;margin:0 0 44px}
-.brands>div{padding:20px 28px}
+.brands{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:0;padding:0;border-radius:24px;margin:0}
+.hero .cc{grid-column:1;grid-row:1}.hero .intro{grid-column:2;grid-row:1}.hero .brands{grid-column:1;grid-row:2;margin-top:6px}
+#tabs{margin:0 0 30px}
+.brands>div{padding:16px 20px}
 .brands p{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin:0 0 10px}
 .brands ul{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px;list-style:none;margin:0;padding:0}
-.brands .bc{border-right:1px solid var(--line);padding-right:34px}
+.brands .bc{border-bottom:1px solid var(--line)}
 .brands .big li{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.1}
 .brands .big{align-items:center}
 .brands .lg{display:block;width:auto;filter:brightness(0)}
-.brands .gl{height:22px}.brands .pz{height:15px}
-.brands .abl{height:38px}.brands .ug{height:46px}.brands .eu{height:22px}
-.brands .wall{align-items:center;gap:14px 30px}
-.brands .tx{font-size:15px;font-weight:650;letter-spacing:-.015em;color:var(--ink);line-height:1.15}
-.brands .big{gap:14px 26px}
-.brands .lock{display:flex;align-items:center;gap:9px}
-.brands .jag{height:34px}
-.brands .lock .tx{font-size:13px;line-height:1.1}
-.brands .ma{font-size:17px;font-weight:850;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;transform:skewX(-4deg)}
+.brands .gl{height:20px}.brands .pz{height:14px}
+.brands .big{flex-wrap:nowrap;justify-content:space-around}
+.brands .abl{height:32px}.brands .ug{height:40px}.brands .eu{height:16px}
+.brands .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:60px;gap:10px 8px}
+.brands .wall>li{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0}
+.brands .tx{font-size:13px;font-weight:650;letter-spacing:-.015em;color:var(--ink);line-height:1.15}
+.brands .big{gap:14px 20px}
+.brands .lock{gap:5px}
+.brands .jag{height:26px}
+.brands .lock .tx{font-size:10px;font-weight:600;color:var(--ink2)}
+.brands .ma{font-size:14.5px;font-weight:850;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;transform:skewX(-4deg)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brands .lg{filter:none}}
 :root[data-theme=dark] .brands .lg{filter:none}
 .brands .pills{gap:8px}
@@ -258,6 +262,9 @@ dialog#lb{border:0;padding:0;background:transparent;width:100vw;height:100vh;max
 .cvh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 28px;align-items:end;padding-bottom:24px;border-bottom:1px solid var(--line)}
 .cvh h4{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.025em;line-height:1.12;margin:8px 0 4px}
 .cvh p{color:var(--ink2)}
+.cvm .cvh{border-bottom:0;padding-bottom:18px}
+.cvx .langs{margin-top:22px}
+.cvx .cvc{margin-top:22px;border-top:1px solid var(--line)}
 .langs{display:flex;flex-wrap:wrap;gap:8px}
 .langs span{padding:6px 12px;border-radius:99px;font-size:13px;color:var(--ink2)}
 .langs b{color:var(--ink);font-weight:600}
@@ -302,7 +309,7 @@ dialog#lb{border:0;padding:0;background:transparent;width:100vw;height:100vh;max
 .cva .btn.o{gap:8px;justify-content:center}
 .note{margin-top:28px;font-size:13px;color:var(--ink2)}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
-@media(max-width:900px){.cv,.alh,.alf{grid-template-columns:minmax(0,1fr)}.cvc{grid-template-columns:minmax(0,1fr)}.cva{position:static}.ramas{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr)}.hero{gap:96px}.proj{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.cv,.alh,.alf{grid-template-columns:minmax(0,1fr)}.cvc{grid-template-columns:minmax(0,1fr)}.cva{position:static}.ramas{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr)}.hero{gap:0}.hero .cc,.hero .intro,.hero .brands{grid-column:1;grid-row:auto}.hero .brands{margin-top:84px;max-width:460px;width:100%;justify-self:center}.hero .intro{margin-top:40px;order:2}.proj{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ramas,.stats,.edus{grid-template-columns:minmax(0,1fr)}.rama:first-child{grid-column:auto}.stat{display:flex;align-items:baseline;gap:14px}.stat p{margin:0}.gal{columns:2;column-gap:10px}.gal figure{margin-bottom:10px}.gal button{border-radius:14px}.lbw{padding:60px 12px 84px}#lbPrev,#lbNext{top:auto;bottom:16px;margin:0}.seg{display:flex}.seg a{flex:1;justify-content:center;padding:0 10px}.barr>span{display:none}}
 /* Safari does not clip composited 3D layers with overflow + border-radius: clip each layer itself */
 .cc-glass>*{border-radius:34px;-webkit-clip-path:inset(0 round 34px);clip-path:inset(0 round 34px)}
@@ -334,7 +341,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-
 .cvd>summary::-webkit-details-marker{display:none}
 .morep{display:flex;justify-content:center;margin-top:18px}
 @media(max-width:900px){
- .hero{gap:112px;padding-bottom:36px}
+ .hero{padding-bottom:28px}
+ .hero .brands{margin-top:92px}
+ .hero .intro{margin-top:32px}
+ #tabs{margin:0 0 22px}
  .cc-hint{bottom:-58px}
 }
 @media(max-width:600px){
@@ -345,19 +355,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-
  .seg{margin-top:20px}
  .seg a{padding:0 11px;font-size:14px}
  .seg{gap:0}
- .brands{grid-template-columns:minmax(0,1fr);margin-bottom:28px}
- .brands>div{padding:16px 18px}
- .brands .bc{border-right:0;border-bottom:1px solid var(--line);padding-right:18px}
- .brands .big{flex-wrap:nowrap;gap:24px}
- .brands .big{justify-content:space-around}
- .brands .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:64px;gap:10px 8px}
- .brands .wall>li{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0}
- .brands .abl{height:34px}.brands .ug{height:42px}.brands .eu{height:17px}
- .brands .tx{font-size:13.5px;line-height:1.15}
- .brands .lock{gap:5px}
- .brands .jag{height:28px}
- .brands .lock .tx{font-size:10.5px;font-weight:600;color:var(--ink2,var(--ink))}
- .brands .ma{font-size:15px;line-height:1.05}
+
  .brands p{font-size:11px}
  .brands .pills{gap:7px}
  .brands .pills li{font-size:13px;padding:6px 11px}
@@ -413,11 +411,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-
     <h2 data-t="h2"></h2>
     <p data-t="p1"></p>
     <p data-t="p2"></p>
-    <nav class="glass seg" id="tabs" data-ta="sections"></nav>
   </div>
+  <section class="glass brands" id="brands"></section>
 </section>
 
-<section class="glass brands" id="brands"></section>
+<nav class="glass seg" id="tabs" data-ta="sections"></nav>
 
 <nav class="glass seg dock" id="dock" data-ta="sections" aria-hidden="true"></nav>
 <main id="room"></main>
@@ -539,8 +537,9 @@ const ul=l=>`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const ORGS=[['work','<a href="https://abroadlink.com/" target="_blank" rel="noopener">AbroadLink Translations</a>',1],['camera','<a href="https://deportes.ugr.es/" target="_blank" rel="noopener">CAD Universidad de Granada</a>',1],['photo','Freelance',1],['medal','Juventud Atletismo Granada',0]];
 const SCHOOLS=[['ESIC University / EIG Education Granada',1],['Universitat de Barcelona + Barça Innovation Hub'],['Universidad de Granada'],['Universidad Pablo de Olavide + Centro Universitario San Isidoro'],['Santander Open Academy']];
 const cv=()=>{const C=T.cv,c0=CVF.findIndex(c=>c[0]===lang);return `<div class="cv"><section class="glass cvm">
-<header class="cvh"><div><p class="eyebrow">${C.eyebrow}</p><h4>${C.h}</h4><p>${C.sub}</p></div>
-<div class="langs">${C.langs.map(([a,b])=>`<span><b>${a}</b> ${b}</span>`).join('')}</div></header>
+<header class="cvh"><div><p class="eyebrow">${C.eyebrow}</p><h4>${C.h}</h4><p>${C.sub}</p></div></header>
+<details class="more cvx"><summary><span class="btn o"><span data-more>${T.ui.more}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span></summary>
+<div class="langs">${C.langs.map(([a,b])=>`<span><b>${a}</b> ${b}</span>`).join('')}</div>
 <ul class="cvl cvc"><li><span>${C.s.mail}</span><a href="mailto:carlos.caballeropanadero@gmail.com">carlos.caballeropanadero@gmail.com</a></li><li><span>${C.s.phone}</span><a href="https://wa.me/${PH}" target="_blank" rel="noopener">${PHF}</a></li><li><span>LinkedIn</span><a href="https://www.linkedin.com/in/finercarlos/" target="_blank" rel="noopener">linkedin.com/in/finercarlos</a></li><li><span>Instagram · ${T.ui.personal} / ${T.ui.pro}</span><span class="two"><a href="https://instagram.com/finercarlos" target="_blank" rel="noopener">@finercarlos</a> · <a href="https://instagram.com/workfiner" target="_blank" rel="noopener">@workfiner</a></span></li></ul>
 <h5>${C.s.profile}</h5>${C.profile.map(x=>`<p>${x}</p>`).join('')}
 <h5>${C.s.exp}</h5>
@@ -549,7 +548,7 @@ ${C.jobs.map(([t,r,l,n],k)=>{const[i,org,now]=ORGS[k];return `<div class="job"><
 ${C.edu.map((l,k)=>`<div class="edu"><b>${SCHOOLS[k][0]}</b>${SCHOOLS[k][1]?`<span class="now">${C.ongoing}</span>`:''}${ul(l)}</div>`).join('')}
 <div class="edu"><b>${C.vol[0]}</b>${ul(C.vol[1])}</div></div>
 <div class="kv" style="margin-top:30px;padding-top:6px;border-top:1px solid var(--line)">${C.kv.map(([h,l])=>`<div><h5>${h}</h5>${ul(l)}</div>`).join('')}</div>
-</section>
+</details></section>
 <aside class="glass cva" aria-label="${esc(T.ui.pdfH)}"><p class="sub">${T.ui.pdfH}</p><div class="lseg" role="group" aria-label="${esc(C.s.pick)}">${CVF.map((c,k)=>`<button type="button" data-lang="${k}" aria-pressed="${k===c0}">${c[1]}</button>`).join('')}</div>
 <a class="btn" id="cvDl" href="cv/carlos-caballero-cv-${lang}.pdf" download target="_blank" rel="noopener">${DL}<span>${T.ui.dl}</span></a>
 <button class="btn o" type="button" id="cvPv" data-k="${c0}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span>${T.ui.preview}</span></button></aside></div>`};
