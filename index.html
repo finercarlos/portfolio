@@ -188,8 +188,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #7aa7ff;outline-offset:2p
 .jc:first-child{margin-left:0}
 .jc img{display:block;width:100%;height:100%;object-fit:cover}
 .jc span{position:absolute;left:8px;bottom:8px;max-width:calc(58% - 10px);padding:4px 9px;border-radius:99px;font-size:11px;font-weight:600;line-height:1.2;color:#fff;background:rgba(20,24,34,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jc span{max-width:calc(100% - 16px);opacity:0;transition:opacity .25s}.jc:first-child span,.jc:hover span,.jc:focus-visible span{opacity:1}.jc:hover,.jc:focus-visible{z-index:20}
-.jc:hover,.jc:focus-visible{transform:translateY(-10px) rotate(-1.5deg)}
+.jc span{max-width:calc(100% - 16px);opacity:0;transition:opacity .25s}.jc:first-child span,.jc:hover span,.jc:focus-visible span{opacity:1}
+.jc:hover,.jc:focus-visible{transform:translate(24%,-4px)}
 @media(max-width:900px){.jgp{grid-template-columns:minmax(0,1fr)}.jc{border-radius:12px}.jc span{font-size:9.5px;padding:3px 7px;left:5px;bottom:5px}}
 .dks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 .dk{padding:clamp(14px,2vw,22px);overflow:hidden}
@@ -251,7 +251,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #7aa7ff;outline-offset:2p
 .cst{position:absolute;left:6px;right:6px;bottom:6px;display:flex;flex-wrap:wrap;gap:4px}
 .cst>span{display:inline-flex;align-items:center;gap:3px;padding:3px 7px 3px 5px;border-radius:99px;background:rgba(10,10,14,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:11px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .cst svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.cst span:last-child svg{fill:#ff5f7e;stroke:none}
-.feat{position:relative}
+.feat{position:relative}.igb{gap:8px}.igb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fx{position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
 .fx svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 @media(max-width:900px){.fx{top:22px;right:22px;background:rgba(10,10,14,.45);color:#fff}}
@@ -614,7 +614,7 @@ function paint(){
 /* ── content: featured post with count-up pills ── */
 const VERI='<svg class="veri" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.3 1.7 2.8-.2.9 2.7 2.3 1.6-.8 2.7.8 2.7-2.3 1.6-.9 2.7-2.8-.2L12 21.4l-2.3-1.7-2.8.2-.9-2.7-2.3-1.6.8-2.7-.8-2.7 2.3-1.6.9-2.7 2.8.2z"/><path class="ck" d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg>';
 const kfmt=v=>{if(v<1000)return String(Math.round(v));const k=v/1000,s=(k>=100?k.toFixed(0):k.toFixed(1)).replace(/\.0$/,'');return (lang==='en'?s:s.replace('.',','))+(lang==='fr'?'\u202Fk':'K')};
-const CTI=[{f:'collab-peak',w:1200,h:1500,o:'50% 55%',v:177000,l:15600}];
+const CTI=[{u:'https://www.instagram.com/p/DFU-oz8NLEj/',f:'collab-peak',w:1200,h:1500,o:'50% 55%',v:177000,l:15600}];
 const content=()=>{const C=T.ct;return `<div class="cgrid">${CTI.map((x,k)=>`<div class="ct" data-ci="${k}">
 <button type="button" class="ctile" data-ct="${k}" aria-expanded="false" aria-label="${esc(C.open+': '+C.h)}"><img src="img/${x.f}.jpg" width="${x.w}" height="${x.h}" alt="${esc(C.alt)}" style="object-position:${x.o}"><img class="cbadge" src="img/rp-logo.jpg" width="160" height="160" alt=""><span class="cst"><span>${svg('eye')}${kfmt(x.v)}</span><span>${svg('heart')}${kfmt(x.l)}</span></span></button>
 <article class="glass feat"><button type="button" class="glass fx" data-ct="${k}" aria-label="${esc(T.ui.close)}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -624,7 +624,7 @@ const content=()=>{const C=T.ct;return `<div class="cgrid">${CTI.map((x,k)=>`<di
 <li class="pl"><span class="pi px"><img src="img/rp-logo.jpg" width="160" height="160" alt=""></span><b><span>${C.c} <em>@running_peak</em>${VERI}</span></b><small>${C.f}</small></li>
 <li class="pl"><span class="pi">${svg('eye')}</span><b data-n="${x.v}">${kfmt(x.v)}</b><small>${C.v}</small></li>
 <li class="pl"><span class="pi hr">${svg('heart')}</span><b data-n="${x.l}">${kfmt(x.l)}</b><small>${C.l}</small></li>
-</ul></div></article></div>`).join('')}</div>`};
+</ul><div class="lnk">${X(x.u,`${svg('instagram')}<span>${C.ig}</span>`,'btn o igb')}</div></div></article></div>`).join('')}</div>`};
 function countUp(){const els=room.querySelectorAll('[data-n]');if(!els.length||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,n=+el.dataset.n,t0=performance.now();
   const step=t=>{const p=Math.min(1,(t-t0)/1400),q=1-Math.pow(1-p,3);el.textContent=kfmt(n*q);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.4});
@@ -690,7 +690,7 @@ let filt='all',cur=null,idx=0,curId='',allPh=false;const FIRST=16;
 const wide=()=>matchMedia('(min-width:901px)').matches;
 const JAGI=[['jag-logo',1206,1197],['jag-chaqueta',800,800],['jag-camiseta',800,800],['jag-tirantes',800,800]];
 const JP=[[['jag-logo',1206,1197]],[['jag-camiseta',800,800],['jag-camiseta-b',800,800]],[['jag-tirantes-f',800,800],['jag-tirantes',800,800]],[['jag-top',800,800],['jag-top-b',800,800]],[['jag-chaqueta',800,800],['jag-chaqueta-b',800,800]]];
-const DK={cromos:['d23','d24'],pub:['d25','d26']};
+const DK={cromos:['d23','d24'],pub:['d26','d25']};
 const CHV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>';
 const design=()=>{const J=T.jag,D=T.dz,L=[];
  const pk=JP.map((im,i)=>{const k=L.length;im.forEach(([f,w,h],j)=>L.push([f,w,h,J.pics[i]+(im.length>1?' · '+D.side[j]:'')]));return k});
