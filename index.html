@@ -791,19 +791,16 @@ const projects=()=>{const A=T.al,P=T.projects,I=INFO[lang];return `<div class="p
 <article class="glass pj"><div class="stage phones"><img src="img/app-ent-1.jpg" width="585" height="1266" alt="" loading="lazy"><img src="img/app-ent-2.jpg" width="585" height="1266" alt="" loading="lazy"></div>
 <h4>${P.ent[0]}</h4><p>${P.ent[1]}</p>
 <div class="tags">${P.ent[2].map(t=>`<span>${t}</span>`).join('')}</div>
-<div class="lnk">${X('https://finercarlos.github.io/entrenos/',P.ent[3],'btn')}${X('https://github.com/finercarlos/finercarlos.github.io/tree/main/entrenos',P.code)}</div></article>
+<div class="lnk">${X('https://finercarlos.github.io/entrenos/',P.ent[3],'btn')}</div></article>
 <article class="glass pj"><div class="stage phones"><img src="img/app-env-1.jpg" width="585" height="1266" alt="" loading="lazy"><img src="img/app-env-2.jpg" width="585" height="1266" alt="" loading="lazy"></div>
 <h4>${P.env[0]}</h4><p>${P.env[1]}</p>
-<div class="tags">${P.env[2].map(t=>`<span>${t}</span>`).join('')}</div>
-<div class="lnk">${X('https://github.com/finercarlos/envios',P.code)}</div></article>
+<div class="tags">${P.env[2].map(t=>`<span>${t}</span>`).join('')}</div></article>
 <article class="glass pj"><div class="stage"><div class="glass mini"><div class="banner"></div><div class="engrave">FINER</div><div class="ava"><img src="assets/foto.jpg" alt=""></div><b>Carlos Caballero Panadero</b><i></i><i style="width:70%"></i><i style="width:80%"></i></div></div>
 <h4>${P.card[0]}</h4><p>${P.card[1]}</p>
-<div class="tags">${P.card[2].map(t=>`<span>${t}</span>`).join('')}</div>
-<div class="lnk">${X('https://finercarlos.github.io/card/',P.card[3],'btn')}${X('https://github.com/finercarlos/card',P.code)}</div></article>
+<div class="tags">${P.card[2].map(t=>`<span>${t}</span>`).join('')}</div></article>
 <article class="glass pj"><div class="stage"><div class="mail"><div class="top"><i></i><i></i><i></i></div><div class="body"><p>${P.sig[3]}</p><div class="sig" id="sig"></div></div></div></div>
 <h4>${P.sig[0]}</h4><p>${P.sig[1]}</p>
-<div class="tags">${P.sig[2].map(t=>`<span>${t}</span>`).join('')}</div>
-<div class="lnk">${X('https://github.com/finercarlos/firma-email',P.code)}</div></article></div>`};
+<div class="tags">${P.sig[2].map(t=>`<span>${t}</span>`).join('')}</div></article></div>`};
 
 /* ── CV ── */
 const ul=l=>`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
