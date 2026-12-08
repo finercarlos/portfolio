@@ -536,6 +536,27 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-
 /* app previews: screens start at the top of their stage */
 .stage.phones{height:clamp(280px,72vw,360px);min-height:0;align-items:flex-start;padding-top:26px}
 .phones img{flex:none;align-self:flex-start}
+
+@media(min-width:601px){.brands .wall{grid-template-columns:repeat(6,minmax(0,1fr))}.brands .wall>li{grid-column:span 2}.brands .wall>li:nth-child(4){grid-column:2/4}.brands .wall>li:nth-child(5){grid-column:4/6}}
+/* phone: logos in two compact rows, label on the left */
+@media(max-width:600px){
+ .brands>div{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:10px;padding:11px 14px!important}
+ .brands p{margin:0!important;font-size:8.5px!important;letter-spacing:.07em!important;line-height:1.25}
+ .brands .big{justify-content:space-evenly!important;gap:14px!important}
+ .brands .gl{height:13px}.brands .pz{height:9px}
+ .brands .wall{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:6px}
+ .brands .wall>li{flex:none}
+ .brands .abl{height:19px}.brands .ug{height:23px}.brands .eu{height:10px}.brands .jag{height:17px}
+ .brands .lock .tx{display:none}.brands .ma{font-size:9.5px}
+ .brands .wall>li{flex:0 1 auto;min-width:0}.brands .wall .lg{max-width:100%;object-fit:contain}
+}
+@media(max-width:380px){
+ .brands>div{grid-template-columns:62px minmax(0,1fr);gap:8px;padding:10px 12px!important}
+ .brands p{font-size:8px!important;letter-spacing:.05em!important}
+ .brands .abl{height:16px}.brands .ug{height:20px}.brands .eu{height:8.5px}.brands .jag{height:14px}.brands .ma{font-size:8.5px}
+ .brands .gl{height:12px}.brands .pz{height:8px}
+}
+
 </style>
 </head>
 <body>
@@ -653,7 +674,7 @@ function paint(){
   +`<li><a href="https://www.linkedin.com/in/finercarlos/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 10.5v6M8 7.6v.01M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5"/></svg><span>LinkedIn</span></a></li><li><a class="pc-cv" href="#cv" data-cv title="${T.ui.viewCV}" aria-label="${T.ui.viewCV}">${svg('doc')}<span>CV</span></a></li>`;
  const BL=(u,x,t)=>`<li${t?` class="${t}"`:''}><a href="${u}" target="_blank" rel="noopener">${x}</a></li>`;
  const LG=(f,w,h,alt,c='',u)=>BL(u,`<img class="lg${c}" src="assets/logos/${f}.png" width="${w}" height="${h}" alt="${alt}">`);
- document.getElementById('brands').innerHTML=`<div class="bc"><p>${T.ui.collab}</p><ul class="big">${LG('gillette',496,120,'Gillette',' gl','https://gillette.com/')}${LG('prozis',893,120,'PROZIS',' pz','https://www.prozis.com/')}</ul></div><div class="bw"><p>${T.ui.worked}</p><ul class="wall">${LG('abroadlink',230,160,'AbroadLink Translations',' abl',ABL[lang])}${LG('ugr',212,200,'Universidad de Granada',' ug','https://deportes.ugr.es/')}${LG('eusa',594,120,'EUSA · University Sports Europe',' eu','https://www.eusa.eu/')}<li class="tx">Siesta <wbr>Producciones</li>${BL('https://www.juventudatletismogranada.com/','<img class="lg jag" src="assets/logos/jag.png" width="292" height="200" alt=""><span class="tx">Juventud Atletismo<br>Granada</span>','lock')}${BL('https://www.instagram.com/manuarroyo6/','@manuarroyo6','tx ma')}</ul></div>`;
+ document.getElementById('brands').innerHTML=`<div class="bc"><p>${T.ui.collab}</p><ul class="big">${LG('gillette',496,120,'Gillette',' gl','https://gillette.com/')}${LG('prozis',893,120,'PROZIS',' pz','https://www.prozis.com/')}</ul></div><div class="bw"><p>${T.ui.worked}</p><ul class="wall">${LG('abroadlink',230,160,'AbroadLink Translations',' abl',ABL[lang])}${LG('ugr',212,200,'Universidad de Granada',' ug','https://deportes.ugr.es/')}${LG('eusa',594,120,'EUSA · University Sports Europe',' eu','https://www.eusa.eu/')}${BL('https://www.juventudatletismogranada.com/','<img class="lg jag" src="assets/logos/jag.png" width="292" height="200" alt=""><span class="tx">Juventud Atletismo<br>Granada</span>','lock')}${BL('https://www.instagram.com/manuarroyo6/','@manuarroyo6','tx ma')}</ul></div>`;
  document.getElementById('brands').setAttribute('aria-label',T.ui.collab);
  document.getElementById('quote').innerHTML=`<blockquote><p>${T.q.t.replace(/\s(\S+)$/,' <span class="nw">$1</span>')}</p></blockquote><figcaption><img src="assets/logos/ugr.png" width="212" height="200" alt=""><span><b>Jordi Joan Mercadé Torras</b><small>${T.q.r}</small></span><em>${T.q.n}</em></figcaption>`;
  tabs.innerHTML='<span class="ind" aria-hidden="true"></span>'+ROOMS.map(id=>`<a href="#${id}" data-id="${id}">${svg(TABIC[id])}<span data-t="${T.rooms[id][0]}">${T.rooms[id][0]}</span></a>`).join('');
