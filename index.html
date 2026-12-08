@@ -622,7 +622,7 @@ footer{align-items:center}
 .dock a svg{width:19px!important;height:19px!important}
 .dock a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:600px){.dock a{width:52px;height:44px;min-height:44px!important}.dock a svg{width:21px!important;height:21px!important}}
-@media(max-width:600px){#tabs a{font-size:10px}}
+@media(max-width:600px){#tabs a{font-size:12.5px;min-height:56px;gap:4px}#tabs a svg{width:21px;height:21px}}
 </style>
 </head>
 <body>
@@ -743,7 +743,7 @@ function paint(){
  document.getElementById('brands').innerHTML=`<div class="bc"><p>${T.ui.collab}</p><ul class="big">${LG('gillette',496,120,'Gillette',' gl','https://gillette.com/')}${LG('prozis',893,120,'PROZIS',' pz','https://www.prozis.com/')}</ul></div><div class="bw"><p><span class="wl">${T.ui.worked}</span><span class="ws">${T.ui.workedS}</span></p><ul class="wall">${LG('abroadlink',230,160,'AbroadLink Translations',' abl',ABL[lang])}${LG('ugr',212,200,'Universidad de Granada',' ug','https://deportes.ugr.es/')}${LG('eusa',594,120,'EUSA · University Sports Europe',' eu','https://www.eusa.eu/')}${BL('https://www.juventudatletismogranada.com/','<img class="lg jag" src="assets/logos/jag.png" width="292" height="200" alt=""><span class="tx">Juventud Atletismo<br>Granada</span>','lock')}${BL('https://www.instagram.com/manuarroyo6/','@manuarroyo6','tx ma')}</ul></div>`;
  document.getElementById('brands').setAttribute('aria-label',T.ui.collab);
  document.getElementById('quote').innerHTML=`<blockquote><p>${T.q.t.replace(/\s(\S+)$/,' <span class="nw">$1</span>')}</p></blockquote><figcaption><img src="assets/logos/ugr.png" width="212" height="200" alt=""><span><b>Jordi Joan Mercadé Torras</b><small>${T.q.r}</small></span><em>${T.q.n}</em></figcaption>`;
- tabs.innerHTML='<span class="ind" aria-hidden="true"></span>'+ROOMS.map(id=>`<a href="#${id}" data-id="${id}">${svg(TABIC[id])}<span data-t="${T.rooms[id][0]}">${T.rooms[id][0]}</span></a>`).join('');
+ tabs.innerHTML='<span class="ind" aria-hidden="true"></span>'+ROOMS.map(id=>`<a href="#${id}" data-id="${id}">${svg(TABIC[id])}<span data-t="${id==='fotografia'?T.ui.photos:T.rooms[id][0]}">${id==='fotografia'?T.ui.photos:T.rooms[id][0]}</span></a>`).join('');
  document.getElementById('dock').innerHTML=tabs.innerHTML.replace(/<a /g,dockOn?'<a ':'<a tabindex="-1" ');document.querySelectorAll('#dock a').forEach(x=>x.title=x.textContent.trim());
 }
 
