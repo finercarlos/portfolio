@@ -489,6 +489,33 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-
 @media(max-width:600px){.bar{padding:18px 0;gap:8px}.bar b{font-size:12.5px;line-height:1.25;gap:8px}.barr{gap:6px}.lsw{padding:2px}.lsw button{min-width:31px;min-height:30px;font-size:11.5px}.tsw button{min-width:29px}.tsw svg{width:15px;height:15px}}
 @media(max-width:380px){.bar b .mark{display:none}}
 @media(prefers-reduced-motion:reduce){.blob{animation:none}.mini{transition:none}}
+
+/* ── fixes: header controls never shrink; the name gives way ── */
+.bar b{min-width:0}.barr,.lsw{flex:none}
+@media(max-width:350px){.bar b{display:none}.bar{justify-content:flex-end}}
+/* phone: five tabs in equal columns (a long label takes what it needs) */
+@media(max-width:600px){
+ #tabs,.dock{display:grid;grid-template-columns:repeat(5,minmax(max-content,1fr));gap:0}
+ #tabs a,.dock a{padding:0 5px;font-size:11.5px;letter-spacing:-.015em}
+ .chips2{gap:5px}.chips2 li{font-size:12px;padding:4px 9px 4px 7px;gap:5px}.chips2 svg{width:13px;height:13px}
+}
+@media(max-width:440px){.chips2 svg{display:none}.chips2 li{padding:4px 10px}}
+/* content: small photo, close button always at hand */
+@media(min-width:901px){.feat{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)}}
+.fph{cursor:default}.fph:hover img{transform:none}
+.ct>.fx{display:none}
+.ct.open>.fx{display:grid;position:sticky;top:calc(74px + env(safe-area-inset-top));right:auto;margin:12px 12px -50px auto;z-index:5;background:var(--glass);color:var(--ink);box-shadow:inset 0 1px 0 var(--rim),0 10px 24px -10px var(--sh)}
+@media(max-width:900px){.feat .fph{width:min(46%,190px)}}
+@media(max-width:600px){.ct.open>.fx{top:calc(102px + env(safe-area-inset-top));width:42px;height:42px}}
+/* lightbox: a garment with all its photos side by side */
+.lbg{display:none;align-self:stretch;flex:1 1 auto;min-height:0;container-type:size;gap:14px;justify-content:center;align-items:center}
+#lb.grp .lbg{display:flex}#lb.grp #lbImg{display:none}
+.lbg figure{width:min(calc((100cqw - 14px * (var(--n) - 1)) / var(--n)),calc((100cqh - 30px) * .8),540px);margin:0;flex:none;text-align:center}
+.lbg img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;padding:8%;box-sizing:border-box;border-radius:22px;background:light-dark(linear-gradient(160deg,#ffffff,#eceef5 60%,#e2e5ef),linear-gradient(160deg,#2c2d36,#1b1b22 60%,#141419));box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.14)),inset 0 0 0 1px light-dark(rgba(13,13,18,.06),rgba(255,255,255,.08))}
+.lbg figcaption{margin-top:8px;color:#d1d1d6;font-size:12.5px;text-transform:capitalize}
+@media(max-aspect-ratio:4/5){.lbg{flex-direction:column}.lbg figure{width:min(100cqw,calc(((100cqh - 14px * (var(--n) - 1)) / var(--n) - 30px) * .8),540px)}}
+.lbg.one figure{width:min(100cqw,calc(100cqh - 30px),620px)}.lbg.one img{aspect-ratio:1;padding:12%}
+#lb{overscroll-behavior:contain}#lb .lbw{cursor:zoom-out}
 </style>
 </head>
 <body>
@@ -520,7 +547,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-
 <footer><span>© 2026 Carlos Caballero Panadero · FINER</span><span>carlos.caballeropanadero@gmail.com</span></footer>
 </div>
 
-<dialog id="lb" data-ta="lb"><div class="lbw"><img id="lbImg" alt=""><p id="lbCap"></p></div><button class="glass lbb" id="lbPrev" data-ta="prev"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="glass lbb" id="lbNext" data-ta="next"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button class="glass lbb" id="lbClose" data-ta="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+<dialog id="lb" data-ta="lb"><div class="lbw"><img id="lbImg" alt=""><div class="lbg" id="lbGrp"></div><p id="lbCap"></p></div><button class="glass lbb" id="lbPrev" data-ta="prev"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="glass lbb" id="lbNext" data-ta="next"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button class="glass lbb" id="lbClose" data-ta="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
 <template id="sigTpl"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;border:1px solid rgba(142,142,147,.45);border-radius:24px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif;color:inherit;width:560px"><tr>
 <td valign="middle" align="center" style="padding:22px 18px 22px 24px;text-align:center;"><img src="assets/foto-linkedin.png" width="120" height="132" alt="Carlos Caballero" style="border:0;display:block;margin:0 auto;">
 <div style="font-size:22px;font-weight:700;line-height:1.12;letter-spacing:-.5px;margin-top:16px;">Carlos Caballero<br>Panadero</div></td>
@@ -619,8 +646,8 @@ const kfmt=v=>{if(v<1000)return String(Math.round(v));const k=v/1000,s=(k>=100?k
 const CTI=[{u:'https://www.instagram.com/p/DFU-oz8NLEj/',f:'collab-peak',w:1200,h:1500,o:'50% 55%',v:177000,l:15600}];
 const content=()=>{const C=T.ct;return `<div class="cgrid">${CTI.map((x,k)=>`<div class="ct" data-ci="${k}">
 <button type="button" class="ctile" data-ct="${k}" aria-expanded="false" aria-label="${esc(C.open+': '+C.h)}"><img src="img/${x.f}.jpg" width="${x.w}" height="${x.h}" alt="${esc(C.alt)}" style="object-position:${x.o}"><img class="cbadge" src="img/rp-logo.jpg" width="160" height="160" alt=""><span class="cst"><span>${svg('eye')}${kfmt(x.v)}</span><span>${svg('heart')}${kfmt(x.l)}</span></span></button>
-<article class="glass feat"><button type="button" class="glass fx" data-ct="${k}" aria-label="${esc(T.ui.close)}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-<button class="fph" type="button" data-k="${k}" aria-label="${esc(T.ui.zoom+': '+C.alt)}"><img src="img/${x.f}.jpg" width="${x.w}" height="${x.h}" alt="${esc(C.alt)}" loading="lazy"></button>
+<button type="button" class="fx" data-ct="${k}" aria-label="${esc(T.ui.close)}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><article class="glass feat">
+<div class="fph"><img src="img/${x.f}.jpg" width="${x.w}" height="${x.h}" alt="${esc(C.alt)}" loading="lazy"></div>
 <div class="fin"><p class="eyebrow">${C.eyebrow}</p><h4>${C.h}</h4><p>${C.p}</p>
 <ul class="pills3">
 <li class="pl"><span class="pi px"><img src="img/rp-logo.jpg" width="160" height="160" alt=""></span><b><span>${C.c} <em>@running_peak</em>${VERI}</span></b><small>${C.f}</small></li>
@@ -694,42 +721,52 @@ const JAGI=[['jag-logo',1206,1197],['jag-chaqueta',800,800],['jag-camiseta',800,
 const JP=[[['cut/jag-logo',925,634]],[['cut/jag-camiseta',497,617],['cut/jag-camiseta-b',508,654]],[['cut/jag-tirantes-f',326,591],['cut/jag-tirantes',322,617]],[['cut/jag-top',364,540],['cut/jag-top-b',369,568]],[['cut/jag-chaqueta',687,653],['cut/jag-chaqueta-b',664,671]]];
 const DK={cromos:['d23','d24'],pub:['d26','d25']};
 const CHV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>';
-const design=()=>{const J=T.jag,D=T.dz,L=[];
- const pk=JP.map((im,i)=>{const k=L.length;im.forEach(([f,w,h],j)=>L.push([f,w,h,J.pics[i]+(im.length>1?' · '+D.side[j]:'')]));return k});
- const fan=JP.map((im,i)=>{const[f,w,h]=im[0];return `<button type="button" class="jc" style="--i:${i}" data-k="${pk[i]}" aria-label="${esc(T.ui.zoom+': '+J.pics[i])}"><img src="img/${f}.webp" width="${w}" height="${h}" alt="${esc(J.pics[i])}" loading="lazy"></button>`}).join('');
- const deckH=c=>{const it=DK[c].map(f=>{const g=G.diseno.find(x=>x[0]===f),k=L.length;L.push([f,g[1],g[2],T.alt[f]]);return[f,g[1],g[2],k]});
-  return `<section class="glass dk" data-dk="${c}"><header><div><h4>${D[c][0]}</h4><p>${D[c][1]}</p></div><button type="button" class="btn o dkb" data-deck aria-expanded="false"><span>${D.all}</span>${CHV}</button></header><div class="cards" style="--n:${it.length}">${it.map(([f,w,h,k],i)=>`<button type="button" class="card" style="--i:${i}" data-k="${k}" aria-label="${esc(T.ui.zoom+': '+T.cap[f])}"><img src="img/${f}.jpg" width="${w}" height="${h}" alt="${esc(T.alt[f])}" loading="lazy"><span>${T.cap[f]}</span></button>`).join('')}</div></section>`};
+const design=()=>{const J=T.jag,D=T.dz,LS={};
+ LS.jag=JP.map((im,i)=>{const e=[im[0][0],im[0][1],im[0][2],J.pics[i]];e.g=im.map(([f],j)=>[f,im.length>1?D.side[j]:'']);return e});
+ const fan=JP.map((im,i)=>{const[f,w,h]=im[0];return `<button type="button" class="jc" style="--i:${i}" data-l="jag" data-k="${i}" aria-label="${esc(T.ui.zoom+': '+J.pics[i])}"><img src="img/${f}.webp" width="${w}" height="${h}" alt="${esc(J.pics[i])}" loading="lazy"></button>`}).join('');
+ const deckH=c=>{const L=LS[c]=[];const it=DK[c].map(f=>{const g=G.diseno.find(x=>x[0]===f),k=L.length;L.push([f,g[1],g[2],T.alt[f]]);return[f,g[1],g[2],k]});
+  return `<section class="glass dk" data-dk="${c}"><header><div><h4>${D[c][0]}</h4><p>${D[c][1]}</p></div><button type="button" class="btn o dkb" data-deck aria-expanded="false"><span>${D.all}</span>${CHV}</button></header><div class="cards" style="--n:${it.length}">${it.map(([f,w,h,k],i)=>`<button type="button" class="card" style="--i:${i}" data-l="${c}" data-k="${k}" aria-label="${esc(T.ui.zoom+': '+T.cap[f])}"><img src="img/${f}.jpg" width="${w}" height="${h}" alt="${esc(T.alt[f])}" loading="lazy"><span>${T.cap[f]}</span></button>`).join('')}</div></section>`};
  const html=`<article class="glass jgp"><div class="jagt"><p class="eyebrow">${J.eyebrow}</p><h4>${J.h}</h4><p class="lead">${J.lead}</p><div class="lnk">${X('https://www.juventudatletismogranada.com/','juventudatletismogranada.com')}</div></div><div class="jfan" style="--n:${JP.length}">${fan}</div></article><div class="dks">${deckH('cromos')}${deckH('pub')}</div>`;
- cur={list:L};return html};
-function deck(dk){const cs=[...dk.querySelectorAll('.card')],r0=cs.map(c=>c.getBoundingClientRect()),op=!dk.classList.contains('open');
+ cur={list:LS.jag,lists:LS};return html};
+function deck(dk){const cs=[...dk.querySelectorAll('.card')],sib=[...dk.parentElement.children].filter(x=>x!==dk),op=!dk.classList.contains('open'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const st=()=>cs.map(c=>{c.getAnimations().forEach(a=>a.cancel());c.style.transition='none';const s=getComputedStyle(c),m=s.transform,o=s.transformOrigin.split(' ').map(parseFloat);c.style.transform='none';const r=c.getBoundingClientRect();c.style.transform='';return{r,m:m==='none'?'':m,o}});
+ const s0=rm?0:st(),q0=sib.map(x=>x.getBoundingClientRect());
  dk.classList.toggle('open',op);const b=dk.querySelector('[data-deck]');b.setAttribute('aria-expanded',op);b.querySelector('span').textContent=op?T.ui.less:T.dz.all;
- if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- cs.forEach((c,i)=>{const r1=c.getBoundingClientRect(),a=r0[i];if(!r1.width)return;c.animate([{transform:`translate(${a.left-r1.left}px,${a.top-r1.top}px) scale(${a.width/r1.width},${a.height/r1.height})`,transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:620,delay:i*70,easing:'cubic-bezier(.2,.9,.25,1.05)',fill:'backwards'})});
- if(op)dk.scrollIntoView({behavior:'smooth',block:'nearest'})}
+ if(rm){cs.forEach(c=>c.style.transition='');return}
+ const s1=st(),E='cubic-bezier(.2,.8,.2,1)',T0=t=>t.m?`translate(${t.o[0]}px,${t.o[1]}px) ${t.m} translate(${-t.o[0]}px,${-t.o[1]}px)`:'';
+ cs.forEach((c,i)=>{const a=s0[i],z=s1[i];if(!z.r.width||!a.r.width){c.style.transition='';return}
+  c.animate([{transform:`translate(${a.r.left-z.r.left}px,${a.r.top-z.r.top}px) ${T0(a)} scale(${a.r.width/z.r.width},${a.r.height/z.r.height})`,transformOrigin:'0 0'},{transform:T0(z)||'none',transformOrigin:'0 0'}],{duration:480,delay:i*35,easing:E,fill:'backwards'}).finished.then(()=>c.style.transition='',()=>{})});
+ sib.forEach((x,i)=>{const a=q0[i],z=x.getBoundingClientRect();if(a.left!==z.left||a.top!==z.top)x.animate([{transform:`translate(${a.left-z.left}px,${a.top-z.top}px)`},{transform:'none'}],{duration:480,easing:E})});
+ dk.scrollIntoView({behavior:'smooth',block:'nearest'})}
 const TI={p42:['EUSA Beach',2025],p37:['EUSA Beach',2025],p44:['EUSA Beach',2025],p46:['Sub 20 Clubes',2025],p13:['Sub 20 Clubes',2025],p12:['Sub 20 Clubes',2025],p48:['Dani Rodríguez',2025],p22:['Manu Arroyo',2025],p30:['Manu Arroyo',2025],p47:['Sub 20 Clubes',2025],p04:['CEUS Fútbol',2026],p21:['CDU UGR Rugby',2024],p41:['EUSA Beach',2025],p40:['EUSA Beach',2025],p45:['EUSA Beach',2025],p36:['EUSA Beach',2025],p18:['EUSA Beach',2025],p27:['Jakob Ingebrigtsen',2024],p28:['Jakob Ingebrigtsen + Andreas Almgren',2024],p33:['EUSA Beach',2025],p32:['Claudia Rodríguez',2024],p35:['EUSA Beach',2025],p43:['EUSA Beach',2025],p07:['Sub 20 Clubes',2025],p34:['EUSA Beach',2025]};
 const tit=f=>TI[f]?TI[f].filter(Boolean).join(' · '):'';
+const PHLESS=()=>`<div class="lessw"><button type="button" class="btn o" data-phless>${T.ui.less}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>`;
 const gallery=id=>{if(id==='diseno')return design();const g=G[id],pre=[],L=g.map(([f,w,h])=>[f,w,h,T.alt[f]]);cur={list:pre.concat(L)};const cap=id==='diseno',ph=id==='fotografia';
  return (id==='diseno'?jag():'')
- +(ph?'<div class="mapw">':'')+`<div class="gal${cap?' dz':''}${ph?' map'+(allPh?'':' cut'):''}">${L.map(([f,w,h,a],k)=>{const mp=ph&&LAY[f],[mm,dd,o]=mp?mp.split('|'):[],[mc,mr]=mm?mm.split(';'):[],[dc,dr]=dd?dd.split(';'):[],hid=mp?((parseInt(mr)>=22?' mh':'')+(parseInt(dr)>=16?' dh':'')).trim():'',t=ph?tit(f):'';return `<figure${hid?` class="${hid}"`:''}${mp?` style="--mc:${mc};--mr:${mr};--dc:${dc};--dr:${dr}"`:''}><button type="button" data-k="${k+pre.length}" aria-label="${esc(T.ui.zoom+': '+(t?t+'. ':'')+a)}"><img src="img/${f}.jpg" width="${w}" height="${h}" alt="${esc(a)}"${o?` style="object-position:${o}"`:''} loading="${k<10?'eager':'lazy'}" decoding="async">${t?`<span class="ttl">${esc(t)}</span>`:''}</button>${cap?`<figcaption>${T.cap[f]}</figcaption>`:''}</figure>`}).join('')}</div>`+(ph?(allPh?'':`<div class="seeall"><button type="button" class="glass sab" data-all>${T.ui.showAll.replace('{n}',L.length)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>`)+'</div>':'')
+ +(ph?'<div class="mapw">':'')+`<div class="gal${cap?' dz':''}${ph?' map'+(allPh?'':' cut'):''}">${L.map(([f,w,h,a],k)=>{const mp=ph&&LAY[f],[mm,dd,o]=mp?mp.split('|'):[],[mc,mr]=mm?mm.split(';'):[],[dc,dr]=dd?dd.split(';'):[],hid=mp?((parseInt(mr)>=22?' mh':'')+(parseInt(dr)>=16?' dh':'')).trim():'',t=ph?tit(f):'';return `<figure${hid?` class="${hid}"`:''}${mp?` style="--mc:${mc};--mr:${mr};--dc:${dc};--dr:${dr}"`:''}><button type="button" data-k="${k+pre.length}" aria-label="${esc(T.ui.zoom+': '+(t?t+'. ':'')+a)}"><img src="img/${f}.jpg" width="${w}" height="${h}" alt="${esc(a)}"${o?` style="object-position:${o}"`:''} loading="${k<10?'eager':'lazy'}" decoding="async">${t?`<span class="ttl">${esc(t)}</span>`:''}</button>${cap?`<figcaption>${T.cap[f]}</figcaption>`:''}</figure>`}).join('')}</div>`+(ph?(allPh?PHLESS():`<div class="seeall"><button type="button" class="glass sab" data-all>${T.ui.showAll.replace('{n}',L.length)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>`)+'</div>':'')
 };
-const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
-function open(k){const L=cur.list;idx=(k+L.length)%L.length;const[f,w,h,a]=L[idx];lb.classList.toggle('one',L.length<2);lb.classList.toggle('tall',h/w>1.3);lbImg.classList.toggle('cut',f.startsWith('cut/'));lbImg.src=`img/${f}.${f.startsWith('cut/')?'webp':'jpg'}`;lbImg.alt=a;lbImg.width=w;lbImg.height=h;const tt=curId==='fotografia'?tit(f):'';lbCap.textContent=(tt?tt+' — ':'')+(L.length<2?a:`${a} · ${idx+1} ${T.ui.of} ${L.length}`);if(!lb.open)lb.showModal()}
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap'),lbGrp=document.getElementById('lbGrp');
+/* the page behind an open photo does not scroll */
+let lockY=0;function lockScroll(){lockY=scrollY;const b=document.body.style;b.position='fixed';b.top=-lockY+'px';b.left=b.right='0'}
+lb.addEventListener('close',()=>{const b=document.body.style;b.position=b.top=b.left=b.right='';scrollTo({top:lockY,behavior:'instant'})});
+function open(k){const L=cur.list;idx=(k+L.length)%L.length;const[f,w,h,a]=L[idx],g=L[idx].g;lb.classList.toggle('one',L.length<2);lb.classList.toggle('grp',!!g);if(g){const n=g.filter(x=>x[0]).length;lbGrp.style.setProperty('--n',n);lbGrp.classList.toggle('one',n<2);lbGrp.innerHTML=g.map(([gf,gl])=>`<figure><img src="img/${gf}.webp" alt="${esc(a+(gl?' · '+gl:''))}">${gl?`<figcaption>${gl}</figcaption>`:''}</figure>`).join('')}lb.classList.toggle('tall',h/w>1.3);lbImg.classList.toggle('cut',f.startsWith('cut/'));lbImg.src=`img/${f}.${f.startsWith('cut/')?'webp':'jpg'}`;lbImg.alt=a;lbImg.width=w;lbImg.height=h;const tt=curId==='fotografia'?tit(f):'';lbCap.textContent=(tt?tt+' — ':'')+(L.length<2?a:`${a} · ${idx+1} ${T.ui.of} ${L.length}`);if(!lb.open){lockScroll();lb.showModal()}}
 let dlr=null;window.claude?.use?.('downloads').then(d=>{dlr=d}).catch(()=>{});
 room.addEventListener('click',e=>{
  const ls=e.target.closest('[data-less]');if(ls){const d=ls.closest('details');d.open=false;const sm=d.querySelector('summary');sm.scrollIntoView({behavior:'smooth',block:'center'});return}
  const db=e.target.closest('[data-deck]')||e.target.closest('.dk:not(.open) .card');if(db){deck(db.closest('.dk'));return}
  const ct=e.target.closest('[data-ct]');if(ct){const it=ct.closest('.ct'),op=!it.classList.contains('open');it.classList.toggle('open',op);it.querySelector('.ctile').setAttribute('aria-expanded',op);if(op){countUp();it.scrollIntoView({behavior:'smooth',block:'start'});it.querySelector('.fx').focus({preventScroll:true})}else it.querySelector('.ctile').focus({preventScroll:true});return}
  const c=e.target.closest('[data-f]');if(c){filt=c.dataset.f;allPh=false;show(curId,true);return}
- const all=e.target.closest('[data-all]');if(all){allPh=true;room.querySelector('.gal.map')?.classList.remove('cut');all.parentElement.remove();return}
+ const all=e.target.closest('[data-all]');if(all){allPh=true;room.querySelector('.gal.map')?.classList.remove('cut');all.parentElement.outerHTML=PHLESS();return}
+ const pl=e.target.closest('[data-phless]');if(pl){allPh=false;room.querySelector('.gal.map')?.classList.add('cut');pl.parentElement.outerHTML=`<div class="seeall"><button type="button" class="glass sab" data-all>${T.ui.showAll.replace('{n}',G.fotografia.length)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>`;room.scrollIntoView({behavior:'smooth',block:'start'});return}
  const dl=e.target.closest('#cvDl,[data-dl]');
  if(dl&&dlr){e.preventDefault();const f=dl.getAttribute('href'),t=dl.lastChild,o=t.textContent;fetch(f).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(data=>dlr.save({filename:f.split('/').pop(),data})).then(()=>{t.textContent=T.ui.done;setTimeout(()=>t.textContent=o,2200)}).catch(err=>{if(err&&err.code==='declined')return;location.href=f});return}
  const lg=e.target.closest('[data-lang]');if(lg){const k=+lg.dataset.lang,[l,,a]=CVF[k];room.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x===lg));document.getElementById('cvPv').dataset.k=k;document.getElementById('cvDl').href=`cv/carlos-caballero-cv-${l}.pdf`;return}
- const b=e.target.closest('[data-k]');if(b)open(+b.dataset.k)});
+ const b=e.target.closest('[data-k]');if(b){if(b.dataset.l&&cur.lists)cur.list=cur.lists[b.dataset.l];open(+b.dataset.k)}});
 room.addEventListener('toggle',e=>{const d=e.target;if(d.classList?.contains('more')){const l=d.querySelector('[data-more]');if(l)l.textContent=d.open?T.ui.less:T.ui.more}},true);
 document.getElementById('lbPrev').addEventListener('click',()=>open(idx-1));
 document.getElementById('lbNext').addEventListener('click',()=>open(idx+1));
 document.getElementById('lbClose').addEventListener('click',()=>lb.close());
-lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lbw'))lb.close()});
+lb.addEventListener('click',e=>{if(!e.target.closest('#lbPrev,#lbNext'))lb.close()});
 addEventListener('keydown',e=>{if(!lb.open)return;if(e.key==='ArrowLeft')open(idx-1);if(e.key==='ArrowRight')open(idx+1)});
 let tx=0;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)open(idx+(d<0?1:-1))});
