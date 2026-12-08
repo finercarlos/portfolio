@@ -623,6 +623,7 @@ footer{align-items:center}
 .dock a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:600px){.dock a{width:52px;height:44px;min-height:44px!important}.dock a svg{width:21px!important;height:21px!important}}
 @media(max-width:600px){#tabs a{font-size:12.5px;min-height:56px;gap:4px}#tabs a svg{width:21px;height:21px}}
+.dk.open[data-dk=pub] .card:nth-child(1){order:3}.dk.open[data-dk=pub] .card:nth-child(2){order:2}.dk.open[data-dk=pub] .card:nth-child(3){order:1}
 </style>
 </head>
 <body>
@@ -667,7 +668,7 @@ footer{align-items:center}
 <tr><td align="center" style="border:1px solid rgba(142,142,147,.45);border-radius:16px;padding:9px 14px;font-size:13px;white-space:nowrap;">&#128233;&nbsp; <span style="color:#737378;">carlos.caballeropanadero@gmail.com</span></td></tr>
 </table></td></tr></table></template>
 
-<script src="lang.js"></script>
+<script src="lang.js?v=b5156e14"></script>
 <script>
 {
 /* ── language: ?lang= link > saved choice > device language (es, fr, everything else en) ── */
@@ -832,7 +833,7 @@ const CHV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/
 const design=()=>{const J=T.jag,D=T.dz,LS={};
  LS.jag=JP.map((im,i)=>{const e=[im[0][0],im[0][1],im[0][2],J.pics[i]];e.g=im.map(([f],j)=>[f,im.length>1?D.side[j]:'']);return e});
  const fan=JP.map((im,i)=>{const[f,w,h]=im[0];return `<button type="button" class="jc" style="--i:${i}" data-l="jag" data-k="${i}" aria-label="${esc(T.ui.zoom+': '+J.pics[i])}"><img src="img/${f}.webp" width="${w}" height="${h}" alt="${esc(J.pics[i])}" loading="lazy"></button>`}).join('');
- LS.dv=DV.map(([f,w,h],i)=>[f,w,h,T.dv[i]]);
+ LS.dv=DV.map(([f,w,h],i)=>[f,w,h,(T.dv||[])[i]||(T.cap&&T.cap.dv0)||'Deporvillage']);
  const deckH=c=>{const L=LS[c]=[];const it=DK[c].map(f=>{const g=G.diseno.find(x=>x[0]===f),k=L.length;L.push([f,g[1],g[2],T.alt[f]]);return[f,g[1],g[2],k]});
   return `<section class="glass dk" data-dk="${c}"><header><div><h4>${D[c][0]}</h4><p>${D[c][1]}</p></div><button type="button" class="btn o dkb" data-deck aria-expanded="false"><span>${D.all}</span>${CHV}</button></header><div class="cards" style="--n:${it.length}">${it.map(([f,w,h,k],i)=>`<button type="button" class="card" style="--i:${i}" data-l="${f==='dv0'?'dv':c}" data-k="${f==='dv0'?0:k}" aria-label="${esc(T.ui.zoom+': '+T.cap[f])}"><img src="img/${f}.jpg" width="${w}" height="${h}" alt="${esc(T.alt[f])}" loading="lazy"><span>${T.cap[f]}</span></button>`).join('')}</div></section>`};
  const html=`<article class="glass jgp"><div class="jagt"><p class="eyebrow">${J.eyebrow}</p><h4>${J.h}</h4><p class="lead">${J.lead}</p><div class="lnk">${X('https://www.juventudatletismogranada.com/','juventudatletismogranada.com')}</div></div><div class="jfan" style="--n:${JP.length}">${fan}</div></article><div class="dks">${deckH('cromos')}${deckH('pub')}</div>`;
