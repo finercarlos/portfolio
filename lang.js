@@ -21,7 +21,7 @@ es: {
   collab: 'Colaboraciones', worked: 'He trabajado con', more: 'Saber más', less: 'Ver menos', showAll: 'Ver las {n} fotos', readCV: 'Leer el CV aquí', preview: 'Ver la vista previa', pdfH: 'CV en PDF', sections: 'Secciones'
  },
  rooms: {
-  fotografia: ['Fotografía', 'Competición y entrenamiento para Deportes UGR, y fotos de arte: blanco y negro y movimiento.'],
+  fotografia: ['Fotografía', 'Competición y entrenamiento, y fotos de arte: blanco y negro y movimiento.'],
   arte: ['Arte', 'Blanco y negro, desenfoque de movimiento y edición experimental.'],
   contenido: ['Contenido', 'Publicaciones que han llegado lejos: alcance, visualizaciones y me gusta.'],
   diseno: ['Diseño', 'Identidad de club, cromos de jugadores y carteles para redes.'],
@@ -55,7 +55,7 @@ es: {
   ],
   info: { topic: 'Vídeo y marketing', date: 'diciembre 2026', carlos: 'Marketing digital y contenido con IA', claude: 'Programa y automatiza el sistema', friends: 'mejores amigos', title: 'Proyecto Carlos', lead: 'Un sistema de vídeo y marketing que convierte cada artículo del blog en vídeos con presentador IA en seis idiomas, aprovecha al máximo lo que graba el experto y lo reparte en YouTube, Shorts y LinkedIn, con cada pieza revisada por nativos.', chips: [['ES','EN','FR','DE','PT','IT'],['YouTube × 4','LinkedIn × 2'],['Largos','Shorts']], channels: 'Nuestros canales · haz clic', tools: 'Las herramientas', branch: 'Rama', made: 'Hecho por Carlos y Claude Code', foot: 'AbroadLink · vídeo y marketing · diciembre 2026', web: 'Web', blog: ['Blog','Artículos'], expert: 'Experto' }
  },
- ct: { eyebrow: 'Colaboración · Instagram · enero 2025', h: 'Jakob Ingebrigtsen y Andreas Almgren', p: 'Foto de un entrenamiento en Granada, publicada en colaboración con @running_peak, una de las cuentas de running más grandes del mundo.', f: '954K seguidores', v: 'visualizaciones', l: 'me gusta', c: 'Post colaborativo con', ig: 'Ver el post en Instagram', open: 'Ver estadísticas', alt: 'Jakob Ingebrigtsen y Andreas Almgren corriendo en pista con un ciclista marcando el ritmo' },
+ ct: { eyebrow: 'Colaboración · Instagram · enero 2025', h: 'Jakob Ingebrigtsen y Andreas Almgren', p: 'Foto de un entrenamiento en Granada, publicada en colaboración con @running_peak, una de las cuentas de running más grandes del mundo.', f: '954K seguidores', v: 'visualizaciones', l: 'me gusta', c: 'Post colaborativo con', ig: 'Ver el post en Instagram', igS: 'Ver en Instagram', open: 'Ver estadísticas', alt: 'Jakob Ingebrigtsen y Andreas Almgren corriendo en pista con un ciclista marcando el ritmo' },
  q: { t: 'Un profesional sobresaliente, con gran capacidad de análisis y razonamiento lógico. Su capacidad de trabajar con otros miembros del equipo es digna de mención.', r: 'Director del Centro de Actividades Deportivas, Universidad de Granada', n: '' },
  dz: { cromos: ['Cromos','Cromos de jugadores del CDU UGR'], pub: ['Publicidad','Carteles de sorteos para marcas'], all: 'Ver todos', side: ['delante','espalda'] },
  jag: { eyebrow: 'Identidad visual · Proyecto completo', h: 'Rebranding de Juventud Atletismo Granada', lead: 'Nueva imagen del club de principio a fin: logotipo, ropa de entreno y equipación de competición.', body: '', tags: ['Logotipo','Línea de ropa','Equipación de competición'], pics: ['Logotipo','Camiseta de entreno','Camiseta de competición','Top de competición','Chaqueta'] },
@@ -102,7 +102,7 @@ en: {
   collab: 'Collaborations', worked: 'I have worked with', more: 'Learn more', less: 'Show less', showAll: 'See all {n} photos', readCV: 'Read the CV here', preview: 'See the preview', pdfH: 'CV as PDF', sections: 'Sections'
  },
  rooms: {
-  fotografia: ['Photography', 'Competition and training for Deportes UGR, plus art shots: black and white and motion.'],
+  fotografia: ['Photography', 'Competition and training, plus art shots: black and white and motion.'],
   arte: ['Art', 'Black and white, motion blur and experimental editing.'],
   contenido: ['Content', 'Posts that travelled far: reach, views and likes.'],
   diseno: ['Design', 'Club identity, player cards and social media posters.'],
@@ -136,7 +136,7 @@ en: {
   ],
   info: { topic: 'Video and marketing', date: 'December 2026', carlos: 'Digital marketing and AI content', claude: 'Codes and automates the system', friends: 'best friends', title: 'Project Carlos', lead: 'A video and marketing system that turns every blog article into AI-presented videos in six languages, makes the most of what the expert records and spreads it across YouTube, Shorts and LinkedIn, with every piece reviewed by native speakers.', chips: [['ES','EN','FR','DE','PT','IT'],['YouTube × 4','LinkedIn × 2'],['Long-form','Shorts']], channels: 'Our channels · click through', tools: 'The tools', branch: 'Branch', made: 'Made by Carlos and Claude Code', foot: 'AbroadLink · video and marketing · December 2026', web: 'Website', blog: ['Blog','Articles'], expert: 'Expert' }
  },
- ct: { eyebrow: 'Collaboration · Instagram · January 2025', h: 'Jakob Ingebrigtsen and Andreas Almgren', p: 'A training shot from Granada, posted as a collaboration with @running_peak, one of the biggest running accounts in the world.', f: '954K followers', v: 'views', l: 'likes', c: 'Collab post with', ig: 'See the post on Instagram', open: 'See the stats', alt: 'Jakob Ingebrigtsen and Andreas Almgren running on the track with a cyclist setting the pace' },
+ ct: { eyebrow: 'Collaboration · Instagram · January 2025', h: 'Jakob Ingebrigtsen and Andreas Almgren', p: 'A training shot from Granada, posted as a collaboration with @running_peak, one of the biggest running accounts in the world.', f: '954K followers', v: 'views', l: 'likes', c: 'Collab post with', ig: 'See the post on Instagram', igS: 'See on Instagram', open: 'See the stats', alt: 'Jakob Ingebrigtsen and Andreas Almgren running on the track with a cyclist setting the pace' },
  q: { t: 'An outstanding professional, with great analytical skills and logical reasoning. His ability to work with other team members deserves special mention.', r: 'Director of the Sports Activities Centre, University of Granada · translated from Spanish', n: '' },
  dz: { cromos: ['Trading cards','Player cards for CDU UGR'], pub: ['Advertising','Giveaway posters for brands'], all: 'See all', side: ['front','back'] },
  jag: { eyebrow: 'Visual identity · Full project', h: 'Juventud Atletismo Granada rebrand', lead: 'A new image for the club from start to finish: logo, training wear and competition kit.', body: '', tags: ['Logo','Clothing line','Competition kit'], pics: ['Logo','Training shirt','Competition singlet','Competition crop top','Track jacket'] },
@@ -183,7 +183,7 @@ fr: {
   collab: 'Collaborations', worked: 'J’ai travaillé avec', more: 'En savoir plus', less: 'Voir moins', showAll: 'Voir les {n} photos', readCV: 'Lire le CV ici', preview: 'Voir l’aperçu', pdfH: 'CV en PDF', sections: 'Sections'
  },
  rooms: {
-  fotografia: ['Photographie', 'Compétition et entraînement pour Deportes UGR, et photos d’art : noir et blanc et mouvement.'],
+  fotografia: ['Photographie', 'Compétition et entraînement, et photos d’art : noir et blanc et mouvement.'],
   arte: ['Art', 'Noir et blanc, flou de mouvement et retouche expérimentale.'],
   contenido: ['Contenu', 'Des publications qui ont voyagé : portée, vues et j’aime.'],
   diseno: ['Design', 'Identité de club, cartes de joueurs et affiches pour les réseaux.'],
@@ -217,7 +217,7 @@ fr: {
   ],
   info: { topic: 'Vidéo et marketing', date: 'décembre 2026', carlos: 'Marketing digital et contenu IA', claude: 'Code et automatise le système', friends: 'meilleurs amis', title: 'Projet Carlos', lead: 'Un système vidéo et marketing qui transforme chaque article du blog en vidéos avec présentateur IA en six langues, tire le meilleur de ce que tourne l’expert et le diffuse sur YouTube, en Shorts et sur LinkedIn, chaque pièce étant relue par des natifs.', chips: [['ES','EN','FR','DE','PT','IT'],['YouTube × 4','LinkedIn × 2'],['Formats longs','Shorts']], channels: 'Nos chaînes · cliquez', tools: 'Les outils', branch: 'Branche', made: 'Réalisé par Carlos et Claude Code', foot: 'AbroadLink · vidéo et marketing · décembre 2026', web: 'Site web', blog: ['Blog','Articles'], expert: 'Expert' }
  },
- ct: { eyebrow: 'Collaboration · Instagram · janvier 2025', h: 'Jakob Ingebrigtsen et Andreas Almgren', p: 'Une photo d’entraînement à Grenade, publiée en collaboration avec @running_peak, l’un des plus grands comptes de running au monde.', f: '954 k abonnés', v: 'vues', l: 'j’aime', c: 'Post en collaboration avec', ig: 'Voir le post sur Instagram', open: 'Voir les statistiques', alt: 'Jakob Ingebrigtsen et Andreas Almgren sur la piste avec un cycliste qui donne le rythme' },
+ ct: { eyebrow: 'Collaboration · Instagram · janvier 2025', h: 'Jakob Ingebrigtsen et Andreas Almgren', p: 'Une photo d’entraînement à Grenade, publiée en collaboration avec @running_peak, l’un des plus grands comptes de running au monde.', f: '954 k abonnés', v: 'vues', l: 'j’aime', c: 'Post en collaboration avec', ig: 'Voir le post sur Instagram', igS: 'Voir sur Instagram', open: 'Voir les statistiques', alt: 'Jakob Ingebrigtsen et Andreas Almgren sur la piste avec un cycliste qui donne le rythme' },
  q: { t: 'Un professionnel remarquable, doté d’une grande capacité d’analyse et de raisonnement logique. Sa capacité à travailler avec les autres membres de l’équipe mérite d’être soulignée.', r: 'Directeur du Centre d’activités sportives, Université de Grenade · traduit de l’espagnol', n: '' },
  dz: { cromos: ['Cartes','Cartes de joueurs du CDU UGR'], pub: ['Publicité','Affiches de concours pour des marques'], all: 'Tout voir', side: ['devant','dos'] },
  jag: { eyebrow: 'Identité visuelle · Projet complet', h: 'Refonte de l’identité de Juventud Atletismo Granada', lead: 'Une nouvelle image du club de A à Z : logo, tenues d’entraînement et de compétition.', body: '', tags: ['Logo','Ligne de vêtements','Tenue de compétition'], pics: ['Logo','T-shirt d’entraînement','Débardeur de compétition','Brassière de compétition','Veste de survêtement'] },
