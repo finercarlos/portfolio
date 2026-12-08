@@ -615,6 +615,14 @@ footer{align-items:center}
 }
 @media(max-width:380px){.brands>div{gap:12px!important}.brands .wall{gap:9px!important}.brands .big{gap:18px!important}}
 @media(max-width:600px){.feat .eyebrow{letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pj .tags{gap:5px}.pj .tags span{font-size:11.5px;padding:3px 8px}}
+
+/* floating bar: icons only, compact and centred */
+.dock{display:flex!important;width:max-content!important;max-width:none!important;padding:5px!important;gap:2px!important;grid-template-columns:none!important}
+.dock a{flex:none!important;width:46px;min-height:40px!important;height:40px;padding:0!important;justify-content:center!important;gap:0!important}
+.dock a svg{width:19px!important;height:19px!important}
+.dock a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:600px){.dock a{width:52px;height:44px;min-height:44px!important}.dock a svg{width:21px!important;height:21px!important}}
+@media(max-width:600px){#tabs a{font-size:10px}}
 </style>
 </head>
 <body>
@@ -736,7 +744,7 @@ function paint(){
  document.getElementById('brands').setAttribute('aria-label',T.ui.collab);
  document.getElementById('quote').innerHTML=`<blockquote><p>${T.q.t.replace(/\s(\S+)$/,' <span class="nw">$1</span>')}</p></blockquote><figcaption><img src="assets/logos/ugr.png" width="212" height="200" alt=""><span><b>Jordi Joan Mercadé Torras</b><small>${T.q.r}</small></span><em>${T.q.n}</em></figcaption>`;
  tabs.innerHTML='<span class="ind" aria-hidden="true"></span>'+ROOMS.map(id=>`<a href="#${id}" data-id="${id}">${svg(TABIC[id])}<span data-t="${T.rooms[id][0]}">${T.rooms[id][0]}</span></a>`).join('');
- document.getElementById('dock').innerHTML=tabs.innerHTML.replace(/<a /g,dockOn?'<a ':'<a tabindex="-1" ');
+ document.getElementById('dock').innerHTML=tabs.innerHTML.replace(/<a /g,dockOn?'<a ':'<a tabindex="-1" ');document.querySelectorAll('#dock a').forEach(x=>x.title=x.textContent.trim());
 }
 
 /* ── content: featured post with count-up pills ── */
