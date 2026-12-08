@@ -522,7 +522,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-
  .feat{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px 12px;align-items:start}
  .feat .fph{width:auto;grid-row:1;grid-column:1}
  .fin{display:contents}
- .fside{grid-row:1;grid-column:2;display:flex;flex-direction:column;gap:7px;padding-top:44px}
+ .fside{grid-row:1;grid-column:2;display:flex;flex-direction:column;gap:7px;align-self:stretch;justify-content:space-between}
  .fin>.eyebrow,.fin>h4,.fin>p{grid-column:1/-1;padding:0 6px}
  .fin>.eyebrow{margin-top:4px}.fin>h4{margin:-8px 0 -6px}.fin>p{padding-bottom:8px}
  .fside .pills3{margin:0;gap:7px}
@@ -575,6 +575,32 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-
 }
 @media(max-width:380px){.brands>div{grid-template-columns:86px minmax(0,1fr)}.brands .wall{gap:7px}.brands .big{gap:16px!important}.brands .eu{height:7px}.brands .jag{height:12px}.brands .ma{font-size:7.5px}}
 @media(min-width:901px){.quote{gap:10px 22px}.quote p{font-size:15.5px}.quote small{max-width:190px}}
+
+/* content: photo as tall as the pills; close button on the card corner */
+@media(max-width:900px){
+ .feat{align-items:stretch}
+ .feat .fph{height:100%;aspect-ratio:auto;min-height:0}
+ .feat .fph img{height:100%}
+ .fside .pills3{flex:1;justify-content:space-between}
+}
+.ct.open>.fx{margin:0 0 -42px auto;width:42px;height:42px;transform:translate(30%,-30%);background:light-dark(rgba(255,255,255,.92),rgba(44,44,52,.92));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line2),0 8px 20px -8px rgba(0,0,0,.5)}
+.ct.open>.feat{margin-top:0}
+/* phone logos: a bit bigger, even spacing */
+@media(max-width:600px){
+ .brands>div{grid-template-columns:100px minmax(0,1fr);gap:6px;padding:12px 16px!important}
+ .brands .big{gap:26px!important}
+ .brands .gl{height:15px}.brands .pz{height:10.5px}
+ .brands .wall{justify-content:space-between;gap:8px}
+ .brands .abl{height:22px}.brands .ug{height:26px}.brands .eu{height:9.5px}.brands .jag{height:16px}.brands .ma{font-size:9.5px}
+ .brands .wall>li:nth-child(3){margin-left:6px}.brands .wall>li:nth-child(3)::before{left:-9px}
+}
+@media(max-width:380px){
+ .brands>div{grid-template-columns:88px minmax(0,1fr);padding:10px 12px!important}
+ .brands .big{gap:18px!important}.brands .gl{height:13px}.brands .pz{height:9px}
+ .brands .abl{height:18px}.brands .ug{height:22px}.brands .eu{height:8px}.brands .jag{height:13px}.brands .ma{font-size:8px}
+}
+@media(max-width:430px){.brands>div{grid-template-columns:94px minmax(0,1fr)}.brands .abl{height:20px}.brands .ug{height:24px}.brands .eu{height:9px}.brands .jag{height:15px}.brands .ma{font-size:9px}.brands .wall{gap:6px}}
+@media(max-width:380px){.brands>div{grid-template-columns:82px minmax(0,1fr)}.brands p{font-size:7.5px!important}.brands .abl{height:16px}.brands .ug{height:20px}.brands .eu{height:7.5px}.brands .jag{height:12px}.brands .ma{font-size:7.5px}.brands .wall{gap:5px}}
 </style>
 </head>
 <body>
@@ -808,7 +834,7 @@ const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lb
 /* the page behind an open photo does not scroll */
 let lockY=0;function lockScroll(){lockY=scrollY;const b=document.body.style;b.position='fixed';b.top=-lockY+'px';b.left=b.right='0'}
 lb.addEventListener('close',()=>{const b=document.body.style;b.position=b.top=b.left=b.right='';scrollTo({top:lockY,behavior:'instant'})});
-function open(k){const L=cur.list;idx=(k+L.length)%L.length;const[f,w,h,a]=L[idx],g=L[idx].g;lb.classList.toggle('one',L.length<2);lb.classList.toggle('grp',!!g);if(g){const n=g.filter(x=>x[0]).length;lbGrp.style.setProperty('--n',n);lbGrp.classList.toggle('one',n<2);lbGrp.innerHTML=g.map(([gf,gl])=>`<figure><img src="img/${gf}.webp" alt="${esc(a+(gl?' · '+gl:''))}">${gl?`<figcaption>${gl}</figcaption>`:''}</figure>`).join('')}lb.classList.toggle('tall',h/w>1.3);lbImg.classList.toggle('cut',f.startsWith('cut/'));lbImg.src=`img/${f}.${f.startsWith('cut/')?'webp':'jpg'}`;lbImg.alt=a;lbImg.width=w;lbImg.height=h;const tt=curId==='fotografia'?tit(f):'';lbCap.textContent=(tt?tt+' — ':'')+(L.length<2?a:`${a} · ${idx+1} ${T.ui.of} ${L.length}`);if(!lb.open){lockScroll();lb.showModal()}}
+function open(k){const L=cur.list;idx=(k+L.length)%L.length;const[f,w,h,a]=L[idx],g=L[idx].g;lb.classList.toggle('one',L.length<2);lb.classList.toggle('grp',!!g);if(g){const n=g.filter(x=>x[0]).length;lbGrp.style.setProperty('--n',n);lbGrp.classList.toggle('one',n<2);lbGrp.innerHTML=g.map(([gf,gl])=>`<figure><img src="img/${gf}.webp" alt="${esc(a+(gl?' · '+gl:''))}">${gl?`<figcaption>${gl}</figcaption>`:''}</figure>`).join('')}lb.classList.toggle('tall',h/w>1.3);lbImg.classList.toggle('cut',f.startsWith('cut/'));lbImg.src=`img/${f}.${f.startsWith('cut/')?'webp':'jpg'}`;lbImg.alt=a;lbImg.width=w;lbImg.height=h;const tt=curId==='fotografia'?tit(f):'';const ca=curId==='fotografia'?tt:a;lbCap.textContent=(L.length<2?ca:`${ca?ca+' · ':''}${idx+1} ${T.ui.of} ${L.length}`);if(!lb.open){lockScroll();lb.showModal()}}
 let dlr=null;window.claude?.use?.('downloads').then(d=>{dlr=d}).catch(()=>{});
 room.addEventListener('click',e=>{
  const ls=e.target.closest('[data-less]');if(ls){const d=ls.closest('details');d.open=false;const sm=d.querySelector('summary');sm.scrollIntoView({behavior:'smooth',block:'center'});return}
