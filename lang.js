@@ -18,7 +18,7 @@ es: {
   p2: 'Aquí reúno mi fotografía deportiva, las piezas que diseño para redes y los proyectos que construyo.',
   lb: 'Imagen ampliada', prev: 'Anterior', next: 'Siguiente', close: 'Cerrar', of: 'de', zoom: 'Ampliar',
   filter: 'Filtrar por deporte', dl: 'Descargar PDF', done: 'Descargado',
-  collab: 'Colaboraciones', worked: 'He trabajado con', workedS: 'Clientes', more: 'Saber más', less: 'Ver menos', showAll: 'Ver las {n} fotos', readCV: 'Leer el CV aquí', preview: 'Ver la vista previa', pdfH: 'CV en PDF', sections: 'Secciones'
+  collab: 'Colaboraciones', worked: 'He trabajado con', workedS: 'Clientes', more: 'Saber más', less: 'Ver menos', top: 'Volver arriba', showAll: 'Ver las {n} fotos', readCV: 'Leer el CV aquí', preview: 'Ver la vista previa', pdfH: 'CV en PDF', sections: 'Secciones'
  },
  rooms: {
   fotografia: ['Fotografía', 'Competición y entrenamiento, y fotos de arte: blanco y negro y movimiento.'],
@@ -55,15 +55,15 @@ es: {
   ],
   info: { topic: 'Vídeo y marketing', date: 'diciembre 2026', carlos: 'Marketing digital y contenido con IA', claude: 'Programa y automatiza el sistema', friends: 'mejores amigos', title: 'Proyecto Carlos', lead: 'Un sistema de vídeo y marketing que convierte cada artículo del blog en vídeos con presentador IA en seis idiomas, aprovecha al máximo lo que graba el experto y lo reparte en YouTube, Shorts y LinkedIn, con cada pieza revisada por nativos.', chips: [['ES','EN','FR','DE','PT','IT'],['YouTube × 4','LinkedIn × 2'],['Largos','Shorts']], channels: 'Nuestros canales · haz clic', tools: 'Las herramientas', branch: 'Rama', made: 'Hecho por Carlos y Claude Code', foot: 'AbroadLink · vídeo y marketing · diciembre 2026', web: 'Web', blog: ['Blog','Artículos'], expert: 'Experto' }
  },
- ct: { eyebrow: 'Colaboración · Instagram · enero 2025', h: 'Jakob Ingebrigtsen y Andreas Almgren', p: 'Foto de un entrenamiento en Granada, publicada en colaboración con @running_peak, una de las cuentas de running más grandes del mundo.', f: '954K seguidores', v: 'visualizaciones', l: 'me gusta', c: 'Post colaborativo con', ig: 'Ver el post en Instagram', igS: 'Ver en Instagram', open: 'Ver estadísticas', alt: 'Jakob Ingebrigtsen y Andreas Almgren corriendo en pista con un ciclista marcando el ritmo' },
+ ct: { eyebrow: 'Colaboración · Instagram · ene 2025', h: 'Jakob Ingebrigtsen y Andreas Almgren', p: 'Foto de un entrenamiento en Granada, publicada en colaboración con @running_peak, una de las cuentas de running más grandes del mundo.', f: '954K seguidores', v: 'visualizaciones', l: 'me gusta', c: 'Post colaborativo con', ig: 'Ver el post en Instagram', igS: 'Ver en Instagram', open: 'Ver estadísticas', alt: 'Jakob Ingebrigtsen y Andreas Almgren corriendo en pista con un ciclista marcando el ritmo' },
  q: { t: 'Es un profesional sobresaliente, con gran capacidad de análisis y razonamiento lógico que le permite identificar problemas y sus mejores soluciones.', r: 'Director del Centro de Actividades Deportivas, Universidad de Granada', n: '' },
  dz: { cromos: ['Cromos','Cromos de jugadores del CDU UGR'], pub: ['Publicidad','Carteles de sorteos para marcas'], all: 'Ver todos', side: ['delante','espalda'] },
  jag: { eyebrow: 'Identidad visual · Proyecto completo', h: 'Rebranding de Juventud Atletismo Granada', lead: 'Nueva imagen del club de principio a fin: logotipo, ropa de entreno y equipación de competición.', body: '', tags: ['Logotipo','Línea de ropa','Equipación de competición'], pics: ['Logotipo','Camiseta de entreno','Camiseta de competición','Top de competición','Chaqueta'] },
  projects: {
   card: ['Calling card','Tarjeta de visita web de cristal líquido: se inclina con el cursor o el giroscopio del móvil, gira para mostrar un QR y guarda el contacto en el teléfono con un toque.',['HTML, CSS y JS','Efecto 3D','QR y vCard','GitHub Pages'],'Abrir la tarjeta'],
-  sig: ['Firma de correo','Firma en HTML con texto real, no una imagen. Funciona en Gmail y Apple Mail y se lee bien en modo claro y oscuro.',['HTML para email','Gmail','Apple Mail','Modo oscuro'],'Un saludo,'],
+  sig: ['Firma de correo','Firma en HTML con texto real, no una imagen. Funciona en Gmail y Apple Mail y se lee bien en modo claro y oscuro.',['HTML para email','Gmail','Apple Mail'],'Un saludo,'],
   ent: ['Entrenos','App para el iPhone con la que apunto mis entrenamientos de atletismo y gimnasio. Pego el texto que manda el entrenador por WhatsApp y lo convierte en series que relleno con mis tiempos; guarda el historial, enseña mi progreso y calcula ritmos y cargas sobre el RM.',['App web para iPhone','Lee el texto del entrenador','Historial y progreso','Calculadora de ritmos y RM'],'Abrir la app'],
-  env: ['Envíos','App para seguir todos mis pedidos en un solo sitio: tienda, transportista, número de seguimiento y cuándo llega. Ordena por lo más urgente, abre el seguimiento de cada empresa con un toque y guarda los datos en la nube con inicio de sesión.',['App web para iPhone','Supabase e inicio de sesión','Correos, SEUR, GLS, DHL…','Modo claro y oscuro']],
+  env: ['Envíos','App para seguir todos mis pedidos en un solo sitio: tienda, transportista, número de seguimiento y cuándo llega. Ordena por lo más urgente, abre el seguimiento de cada empresa con un toque y guarda los datos en la nube con inicio de sesión.',['App web para iPhone','Supabase y login','Correos, SEUR, GLS, DHL…']],
   code: 'Código'
  },
  cv: {
@@ -99,7 +99,7 @@ en: {
   p2: 'This is where I gather my sports photography, the pieces I design for social media and the projects I build.',
   lb: 'Enlarged image', prev: 'Previous', next: 'Next', close: 'Close', of: 'of', zoom: 'Enlarge',
   filter: 'Filter by sport', dl: 'Download PDF', done: 'Downloaded',
-  collab: 'Collaborations', worked: 'I have worked with', workedS: 'Clients', more: 'Learn more', less: 'Show less', showAll: 'See all {n} photos', readCV: 'Read the CV here', preview: 'See the preview', pdfH: 'CV as PDF', sections: 'Sections'
+  collab: 'Collaborations', worked: 'I have worked with', workedS: 'Clients', more: 'Learn more', less: 'Show less', top: 'Back to top', showAll: 'See all {n} photos', readCV: 'Read the CV here', preview: 'See the preview', pdfH: 'CV as PDF', sections: 'Sections'
  },
  rooms: {
   fotografia: ['Photography', 'Competition and training, plus art shots: black and white and motion.'],
@@ -136,15 +136,15 @@ en: {
   ],
   info: { topic: 'Video and marketing', date: 'December 2026', carlos: 'Digital marketing and AI content', claude: 'Codes and automates the system', friends: 'best friends', title: 'Project Carlos', lead: 'A video and marketing system that turns every blog article into AI-presented videos in six languages, makes the most of what the expert records and spreads it across YouTube, Shorts and LinkedIn, with every piece reviewed by native speakers.', chips: [['ES','EN','FR','DE','PT','IT'],['YouTube × 4','LinkedIn × 2'],['Long-form','Shorts']], channels: 'Our channels · click through', tools: 'The tools', branch: 'Branch', made: 'Made by Carlos and Claude Code', foot: 'AbroadLink · video and marketing · December 2026', web: 'Website', blog: ['Blog','Articles'], expert: 'Expert' }
  },
- ct: { eyebrow: 'Collaboration · Instagram · January 2025', h: 'Jakob Ingebrigtsen and Andreas Almgren', p: 'A training shot from Granada, posted as a collaboration with @running_peak, one of the biggest running accounts in the world.', f: '954K followers', v: 'views', l: 'likes', c: 'Collab post with', ig: 'See the post on Instagram', igS: 'See on Instagram', open: 'See the stats', alt: 'Jakob Ingebrigtsen and Andreas Almgren running on the track with a cyclist setting the pace' },
+ ct: { eyebrow: 'Collaboration · Instagram · Jan 2025', h: 'Jakob Ingebrigtsen and Andreas Almgren', p: 'A training shot from Granada, posted as a collaboration with @running_peak, one of the biggest running accounts in the world.', f: '954K followers', v: 'views', l: 'likes', c: 'Collab post with', ig: 'See the post on Instagram', igS: 'See on Instagram', open: 'See the stats', alt: 'Jakob Ingebrigtsen and Andreas Almgren running on the track with a cyclist setting the pace' },
  q: { t: 'An outstanding professional, with great analytical skills and logical reasoning that let him identify problems and their best solutions.', r: 'Director of the Sports Activities Centre, University of Granada · translated from Spanish', n: '' },
  dz: { cromos: ['Trading cards','Player cards for CDU UGR'], pub: ['Advertising','Giveaway posters for brands'], all: 'See all', side: ['front','back'] },
  jag: { eyebrow: 'Visual identity · Full project', h: 'Juventud Atletismo Granada rebrand', lead: 'A new image for the club from start to finish: logo, training wear and competition kit.', body: '', tags: ['Logo','Clothing line','Competition kit'], pics: ['Logo','Training shirt','Competition singlet','Competition crop top','Track jacket'] },
  projects: {
   card: ['Calling card','A liquid-glass web business card: it tilts with your cursor or your phone’s gyroscope, flips to show a QR code and saves the contact to your phone in one tap.',['HTML, CSS and JS','3D effect','QR and vCard','GitHub Pages'],'Open the card'],
-  sig: ['Email signature','An HTML signature with real text, not an image. It works in Gmail and Apple Mail and reads well in light and dark mode.',['Email HTML','Gmail','Apple Mail','Dark mode'],'Best regards,'],
+  sig: ['Email signature','An HTML signature with real text, not an image. It works in Gmail and Apple Mail and reads well in light and dark mode.',['Email HTML','Gmail','Apple Mail'],'Best regards,'],
   ent: ['Entrenos','An iPhone app where I log my athletics and gym training. I paste the text my coach sends on WhatsApp and it turns it into sets I fill in with my times; it keeps my history, shows my progress and works out paces and loads from my 1RM.',['iPhone web app','Reads the coach’s notes','History and progress','Pace and 1RM calculator'],'Open the app'],
-  env: ['Envíos','An app to track all my orders in one place: shop, courier, tracking number and delivery date. It sorts by what arrives first, opens each courier’s tracking page in one tap and keeps the data in the cloud behind a login.',['iPhone web app','Supabase and login','Correos, SEUR, GLS, DHL…','Light and dark mode']],
+  env: ['Envíos','An app to track all my orders in one place: shop, courier, tracking number and delivery date. It sorts by what arrives first, opens each courier’s tracking page in one tap and keeps the data in the cloud behind a login.',['iPhone web app','Supabase and login','Correos, SEUR, GLS, DHL…']],
   code: 'Code'
  },
  cv: {
@@ -180,7 +180,7 @@ fr: {
   p2: 'Ici, je rassemble ma photographie sportive, les visuels que je conçois pour les réseaux et les projets que je construis.',
   lb: 'Image agrandie', prev: 'Précédente', next: 'Suivante', close: 'Fermer', of: 'sur', zoom: 'Agrandir',
   filter: 'Filtrer par sport', dl: 'Télécharger le PDF', done: 'Téléchargé',
-  collab: 'Collaborations', worked: 'J’ai travaillé avec', workedS: 'Clients', more: 'En savoir plus', less: 'Voir moins', showAll: 'Voir les {n} photos', readCV: 'Lire le CV ici', preview: 'Voir l’aperçu', pdfH: 'CV en PDF', sections: 'Sections'
+  collab: 'Collaborations', worked: 'J’ai travaillé avec', workedS: 'Clients', more: 'En savoir plus', less: 'Voir moins', top: 'Retour en haut', showAll: 'Voir les {n} photos', readCV: 'Lire le CV ici', preview: 'Voir l’aperçu', pdfH: 'CV en PDF', sections: 'Sections'
  },
  rooms: {
   fotografia: ['Photographie', 'Compétition et entraînement, et photos d’art : noir et blanc et mouvement.'],
@@ -217,15 +217,15 @@ fr: {
   ],
   info: { topic: 'Vidéo et marketing', date: 'décembre 2026', carlos: 'Marketing digital et contenu IA', claude: 'Code et automatise le système', friends: 'meilleurs amis', title: 'Projet Carlos', lead: 'Un système vidéo et marketing qui transforme chaque article du blog en vidéos avec présentateur IA en six langues, tire le meilleur de ce que tourne l’expert et le diffuse sur YouTube, en Shorts et sur LinkedIn, chaque pièce étant relue par des natifs.', chips: [['ES','EN','FR','DE','PT','IT'],['YouTube × 4','LinkedIn × 2'],['Formats longs','Shorts']], channels: 'Nos chaînes · cliquez', tools: 'Les outils', branch: 'Branche', made: 'Réalisé par Carlos et Claude Code', foot: 'AbroadLink · vidéo et marketing · décembre 2026', web: 'Site web', blog: ['Blog','Articles'], expert: 'Expert' }
  },
- ct: { eyebrow: 'Collaboration · Instagram · janvier 2025', h: 'Jakob Ingebrigtsen et Andreas Almgren', p: 'Une photo d’entraînement à Grenade, publiée en collaboration avec @running_peak, l’un des plus grands comptes de running au monde.', f: '954 k abonnés', v: 'vues', l: 'j’aime', c: 'Post en collaboration avec', ig: 'Voir le post sur Instagram', igS: 'Voir sur Instagram', open: 'Voir les statistiques', alt: 'Jakob Ingebrigtsen et Andreas Almgren sur la piste avec un cycliste qui donne le rythme' },
+ ct: { eyebrow: 'Collaboration · Instagram · janv. 2025', h: 'Jakob Ingebrigtsen et Andreas Almgren', p: 'Une photo d’entraînement à Grenade, publiée en collaboration avec @running_peak, l’un des plus grands comptes de running au monde.', f: '954 k abonnés', v: 'vues', l: 'j’aime', c: 'Post en collaboration avec', ig: 'Voir le post sur Instagram', igS: 'Voir sur Instagram', open: 'Voir les statistiques', alt: 'Jakob Ingebrigtsen et Andreas Almgren sur la piste avec un cycliste qui donne le rythme' },
  q: { t: 'Un professionnel remarquable, doté d’un grand esprit d’analyse et de logique, qui sait identifier les problèmes et leurs meilleures solutions.', r: 'Directeur du Centre d’activités sportives, Université de Grenade · traduit de l’espagnol', n: '' },
  dz: { cromos: ['Cartes','Cartes de joueurs du CDU UGR'], pub: ['Publicité','Affiches de concours pour des marques'], all: 'Tout voir', side: ['devant','dos'] },
  jag: { eyebrow: 'Identité visuelle · Projet complet', h: 'Refonte de l’identité de Juventud Atletismo Granada', lead: 'Une nouvelle image du club de A à Z : logo, tenues d’entraînement et de compétition.', body: '', tags: ['Logo','Ligne de vêtements','Tenue de compétition'], pics: ['Logo','T-shirt d’entraînement','Débardeur de compétition','Brassière de compétition','Veste de survêtement'] },
  projects: {
   card: ['Calling card','Une carte de visite web en verre liquide : elle s’incline avec le curseur ou le gyroscope du téléphone, se retourne pour afficher un QR code et enregistre le contact sur le téléphone en un geste.',['HTML, CSS et JS','Effet 3D','QR et vCard','GitHub Pages'],'Ouvrir la carte'],
-  sig: ['Signature e-mail','Une signature HTML en vrai texte, pas une image. Elle fonctionne dans Gmail et Apple Mail et reste lisible en mode clair comme en mode sombre.',['HTML pour e-mail','Gmail','Apple Mail','Mode sombre'],'Cordialement,'],
-  ent: ['Entrenos','Une app iPhone pour noter mes entraînements d’athlétisme et de musculation. Je colle le texte que m’envoie l’entraîneur sur WhatsApp et elle le transforme en séries que je remplis avec mes temps ; elle garde l’historique, montre ma progression et calcule les allures et les charges à partir du 1RM.',['App web iPhone','Lit les notes du coach','Historique et progression','Calcul d’allures et de 1RM'],'Ouvrir l’app'],
-  env: ['Envíos','Une app pour suivre toutes mes commandes au même endroit : boutique, transporteur, numéro de suivi et date de livraison. Elle trie par ordre d’arrivée, ouvre le suivi de chaque transporteur d’un geste et garde les données dans le cloud avec connexion.',['App web iPhone','Supabase et connexion','Correos, SEUR, GLS, DHL…','Mode clair et sombre']],
+  sig: ['Signature e-mail','Une signature HTML en vrai texte, pas une image. Elle fonctionne dans Gmail et Apple Mail et reste lisible en mode clair comme en mode sombre.',['HTML pour e-mail','Gmail','Apple Mail'],'Cordialement,'],
+  ent: ['Entrenos','Une app iPhone pour noter mes entraînements d’athlétisme et de musculation. Je colle le texte que m’envoie l’entraîneur sur WhatsApp et elle le transforme en séries que je remplis avec mes temps ; elle garde l’historique, montre ma progression et calcule les allures et les charges à partir du 1RM.',['App web iPhone','Lit les notes du coach','Historique et progression','Allures et 1RM'],'Ouvrir l’app'],
+  env: ['Envíos','Une app pour suivre toutes mes commandes au même endroit : boutique, transporteur, numéro de suivi et date de livraison. Elle trie par ordre d’arrivée, ouvre le suivi de chaque transporteur d’un geste et garde les données dans le cloud avec connexion.',['App web iPhone','Supabase et connexion','Correos, SEUR, GLS, DHL…']],
   code: 'Code'
  },
  cv: {
