@@ -21,7 +21,7 @@ a{color:inherit;text-decoration:none}
 .bg .d{width:700px;height:700px;right:-240px;bottom:-260px;background:radial-gradient(circle,#ddfff0,transparent 70%)}
 .bg .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(30,30,50,.12) 1.3px,transparent 1.9px);background-size:30px 30px}
 .glass{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.66) 50%,rgba(255,255,255,.78));border-radius:30px;box-shadow:inset 0 1px 0 #fff,0 30px 60px -34px rgba(30,30,70,.3),0 10px 24px -16px rgba(30,30,70,.15)}
-.glass::after,.chip::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:var(--chrome);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+
 .chip{position:relative;display:inline-flex;align-items:center;padding:6px 16px;border-radius:99px;background:rgba(255,255,255,.9);font-size:17px;font-weight:500;color:var(--ink2)}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:17px;color:var(--ink2)}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--ink)}
@@ -117,6 +117,10 @@ h2 em{font-style:normal;font-weight:200;color:#a8a8b2}
 .end .duo{margin-bottom:44px}
 .cta{display:flex;flex-direction:column;gap:14px;margin-top:46px;align-items:center}
 .cta a{display:inline-flex;align-items:center;gap:14px;padding:16px 30px;border-radius:99px;font-size:23px;font-weight:600}
+/* chrome rim drawn as a border, not a mask: every PDF reader shows it */
+.glass,.chip{border:1.5px solid transparent}
+.glass{background:linear-gradient(180deg,#fff,#f8f8fb 50%,#fbfbfd) padding-box,var(--chrome) border-box}
+.chip{background:linear-gradient(#fff,#fff) padding-box,var(--chrome) border-box}
 </style>
 </head>
 <body>
