@@ -665,6 +665,9 @@ footer{align-items:center}
 .cnums small{font-size:12.5px;margin-top:3px}
 .cstat p{font-size:12px}
 @media(max-width:600px){.cstat{flex-direction:column;align-items:stretch;gap:8px;padding:12px 16px;border-radius:18px}.cnums{justify-content:space-between;gap:8px}.cnums b{font-size:clamp(22px,6.6vw,28px)}.cnums small{font-size:10.5px;margin-top:2px}.cstat p{font-size:10.5px}.cstat p svg{width:13px;height:13px}}
+html{overflow-anchor:none}
+#room{min-height:100vh}
+@media(min-width:901px){.rh{flex-wrap:nowrap}.rh p{max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 </style>
 </head>
 <body>
@@ -961,9 +964,12 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(e
 let dockOn=null,dockRaf=0;
 function dockCheck(){dockRaf=0;const on=tabs.getBoundingClientRect().bottom<0;if(on===dockOn)return;dockOn=on;dock.classList.toggle('show',on);dock.setAttribute('aria-hidden',!on);dock.querySelectorAll('a').forEach(a=>a.tabIndex=on?0:-1)}
 addEventListener('scroll',()=>{if(!dockRaf)dockRaf=requestAnimationFrame(dockCheck)},{passive:true});addEventListener('resize',dockCheck);dockCheck();
-const goRoom=()=>setTimeout(()=>{const y=room.getBoundingClientRect().top+scrollY-76;if(Math.abs(scrollY-y)>4)scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},0);
+/* every tab change lands at the same height: PC with the section title at the top, phone just above the tab bar */
+const tabY=()=>{const m=matchMedia('(max-width:600px)').matches,el=m?tabs:document.querySelector('.hero .intro')||tabs;return Math.max(0,el.getBoundingClientRect().top+scrollY-(m?14:28))};
+const goRoom=()=>setTimeout(()=>{const y=tabY();if(Math.abs(scrollY-y)>4)scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},0);
+tabs.addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(!a)return;e.preventDefault();if(location.hash!=='#'+a.dataset.id){history.pushState(null,'','#'+a.dataset.id);route()}goRoom()});
 /* main tabs: the page stays where it is, so tabs can be tried one after another */
-dock.addEventListener('click',e=>{if(e.target.closest('a'))goRoom()});
+dock.addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(!a)return;e.preventDefault();if(location.hash!=='#'+a.dataset.id){history.pushState(null,'','#'+a.dataset.id);route()}goRoom()});
 document.getElementById('lsw').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)setLang(b.dataset.l)});
 const tsw=document.getElementById('tsw'),TC={light:'#fbfbfd',dark:'#0b0b0f'};
 function setTheme(t,save){const r=document.documentElement;if(t==='auto'){delete r.dataset.mode;r.style.removeProperty('color-scheme')}else{r.dataset.mode=t;r.style.setProperty('color-scheme',t,'important')}
