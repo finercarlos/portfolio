@@ -148,14 +148,14 @@ slide('',`<div class="mid"><p class="ey">${I.tools}</p><h2>Built with Claude Cod
 slide('',`<div class="mid"><p class="ey">Seven branches</p><h2>How it’s organised</h2><div class="list">${A.ramas.map(([n,d,l],k)=>`<div class="glass row" style="--c:${COL[k]}"><i>${k+1}</i><span><b>${n}${k?'':`<em class="core">${I.core}</em>`}</b><small>${d}</small></span><span class="cnt">${l.length}</span></div>`).join('')}</div></div>`);
 /* branch slides */
 const V=id=>'https://www.youtube.com/watch?v='+id;
-const img=(f,u,c='')=>`<a href="${u}"><img src="t/${f}.jpg" alt=""${c}></a>`;
+const img=(f,u,c='')=>`<a${u?` href="${u}"`:''}><img src="t/${f}.jpg" alt=""${c}></a>`;
 const VIS={
- '0a':`<div class="mock"><a class="lap" href="${V('mLamAjSmzy4')}"><span class="scr"><img src="t/caso.jpg" alt=""></span><span class="base"></span></a><a class="mph" href="${YT}/shorts"><img src="t/sh.jpg" alt=""></a></div>`,
- '0b':`<div class="grid g3">${['VpNDc9r9rgs','M5BAjVzWI1Y','k0EjLveZ2Xs','LARFqU_TilQ','xAtu9B0FeN4','mLamAjSmzy4'].map((v,i)=>img('mi'+(i+1),V(v))).join('')}</div>`,
- 1:`<div class="grid g4">${['FjjAJeowvV4','EKgdS0q_AxQ','FstLUr-0Ljs','27SDkY0mQFM'].map((v,i)=>img('ex'+(i+1),V(v))).join('')}</div>`,
+ '0a':`<div class="mock"><a class="lap"><span class="scr"><img src="t/caso.jpg" alt=""></span><span class="base"></span></a><a class="mph" href="${YT}/shorts"><img src="t/sh.jpg" alt=""></a></div>`,
+ '0b':`<div class="grid g3">${[1,2,3,4,5,6].map(i=>img('mi'+i)).join('')}</div>`,
+ 1:`<div class="grid g4">${[1,2,3,4].map(i=>img('ex'+i)).join('')}</div>`,
  2:`<a class="phone" href="${YT}/shorts"><img src="t/sh.jpg" alt=""></a>`,
  3:`<div class="grid g4">${[1,2,3,4].map(i=>img('car'+i,LI)).join('')}</div>`,
- 5:`<div class="grid g3">${[1,2,3].map(i=>img('apr'+i,V('M5BAjVzWI1Y'))).join('')}</div>`};
+ 5:`<div class="grid g3">${[1,2,3].map(i=>img('apr'+i)).join('')}</div>`};
 const its=(l,two,big)=>`<div class="its${two?' two':''}${big?' big':''}">${l.map(([t,p])=>`<div class="glass it"><h4>${t}</h4><p>${p}</p></div>`).join('')}</div>`;
 const bh=(k,n,d,tail='')=>`<div class="bh"><i>${I.branch.toUpperCase()} ${k+1}</i><h2>${n}${k?'':`<em class="core">${I.core}</em>`}${tail}</h2><p class="sub">${d}</p></div>`;
 A.ramas.forEach(([n,d,l],k)=>{

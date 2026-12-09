@@ -97,6 +97,26 @@ h1 em{font-style:normal;font-weight:200;color:#a8a8b2;margin:0 .03em;font-size:.
 footer{margin-top:58px;text-align:center}
 footer b{display:block;font-size:16px;letter-spacing:-.01em}
 footer span{display:block;margin-top:3px;font-size:11.5px;color:var(--ink2)}
+/* horizontal sheet for PC (?layout=h): hero and figures side by side, the seven branches spread across the width */
+.h,.h body{width:1920px}.h .sheet{width:1920px;padding:40px 56px 48px}
+.h .b3{left:620px;top:620px;width:1000px;height:1000px}.h .b4{top:760px;right:-120px}.h .b5{top:700px}
+.h .hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;margin-top:22px}
+.h h1{margin:0;text-align:left;font-size:96px}
+.h .lead{width:820px;margin:20px 0 0;text-align:left;font-size:16px}
+.h .duo{margin:0 10px 0 0}
+.h .band{display:grid;grid-template-columns:960px 1fr;gap:28px;align-items:end;margin-top:30px}
+.h .stats{width:auto;margin:0}.h .stat{padding:18px 20px 16px}.h .stat b{font-size:56px}.h .stat p{margin-top:8px}
+.h .band .sec{margin:0}.h .band .sec>.eyebrow{text-align:left;margin-bottom:10px}
+.h .chan{grid-template-columns:repeat(4,1fr);gap:9px}
+.h .tools{width:auto;grid-template-columns:repeat(14,auto);justify-content:space-between;gap:10px;padding:15px 26px}
+.h .tools span{white-space:nowrap}
+.h .ramas{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2.45fr) repeat(3,minmax(0,1fr));gap:16px;padding-top:92px}
+.h .cg{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.h .cg>div{display:grid;gap:10px}
+.h .head h3{font-size:20px}.h .it h4{font-size:13.5px}.h .it p{font-size:11.8px}
+.h .core .it h4{font-size:14.5px}.h .core .it p{font-size:12px}
+.h .th.phone{grid-template-columns:100px}
+.h .mock{height:150px}.h .lap{width:208px}.h .mph{left:162px;top:42px;width:54px}
+.h footer{margin-top:44px}
 </style>
 </head>
 <body>
@@ -141,15 +161,20 @@ const IC={yt:'<rect class="f" x="2.5" y="5" width="19" height="14" rx="4"/><path
 const CH=[['yt','YouTube','AbroadLink','https://www.youtube.com/channel/UCGPNBSIi8DxGivCJYu03m_A'],['yt','YouTube',I.expert+' · ES','https://www.youtube.com/@JoshGambinES'],['yt','YouTube',I.expert+' · EN','https://www.youtube.com/@JoshGambinEN'],['yt','YouTube',I.expert+' · FR','https://www.youtube.com/@JoshGambinFR'],['li','LinkedIn','AbroadLink','https://www.linkedin.com/company/18450248'],['li','LinkedIn',I.expert,'https://www.linkedin.com/in/josh-gambin-a84547/'],['web',I.web,'abroadlink.com',WEB+UTM],['doc',I.blog[0],I.blog[1],BLOG+UTM]];
 $('chan').innerHTML=CH.map(([i,s,b,u])=>`<a class="glass" href="${u}"><span class="ic"><svg viewBox="0 0 24 24">${IC[i]}</svg></span><span><small>${s}</small><b>${b}</b></span><span class="go">↗</span></a>`).join('');
 $('tools').innerHTML=[['Claude Code','claude'],['HeyGen','heygen'],['DaVinci Resolve','davinci'],['Hyperframes','hyperframes'],['WhisperX','whisperx'],['YouTube Studio','ytstudio'],['LinkedIn','linkedin'],['Buffer','buffer'],['Google Sheets','sheets'],['Zoho CRM','zoho'],['Apollo','apollo'],['Chrome','chrome'],['FFmpeg','ffmpeg'],['Python','python']].map(([t,f])=>`<span><img src="t/tool-${f}.png" alt="">${t}</span>`).join('');
-const V=id=>'https://www.youtube.com/watch?v='+id, T=(cls,l)=>`<div class="th ${cls}">${l.map(([f,u])=>`<a href="${u}"><img src="t/${f}.jpg" alt=""></a>`).join('')}</div>`;
+const V=id=>'https://www.youtube.com/watch?v='+id, T=(cls,l)=>`<div class="th ${cls}">${l.map(([f,u])=>u?`<a href="${u}"><img src="t/${f}.jpg" alt=""></a>`:`<a><img src="t/${f}.jpg" alt=""></a>`).join('')}</div>`;
 const YT='https://www.youtube.com/channel/UCGPNBSIi8DxGivCJYu03m_A',LI='https://www.linkedin.com/company/18450248';
 const COL=['#5b57e0','#ff6a55','#ffa31a','#2f74d6','#25c07a','#b45ae6','#ff3f8e'];
-const THUMB={'0-3':`<div class="mock"><a class="lap" href="${V('mLamAjSmzy4')}"><span class="scr"><img src="t/caso.jpg" alt=""></span><span class="base" style="display:block"></span></a><a class="mph" href="${YT}/shorts"><img src="t/sh.jpg" alt=""></a></div>`,
-'0-5':T('three',[['mi1',V('VpNDc9r9rgs')],['mi2',V('M5BAjVzWI1Y')],['mi3',V('k0EjLveZ2Xs')],['mi4',V('LARFqU_TilQ')],['mi5',V('xAtu9B0FeN4')],['mi6',V('mLamAjSmzy4')]]),'0-6':T('one',[['pub',YT]]),
-'1-3':T('',[['ex1',V('FjjAJeowvV4')],['ex2',V('EKgdS0q_AxQ')],['ex3',V('FstLUr-0Ljs')],['ex4',V('27SDkY0mQFM')]]),'2-1':T('phone',[['sh',YT+'/shorts']]),
-'3-0':T('one',[['li',LI]]),'3-1':T('',[['car1',LI],['car2',LI],['car3',LI],['car4',LI]]),'5-2':T('three',[['apr1',V('M5BAjVzWI1Y')],['apr2',V('M5BAjVzWI1Y')],['apr3',V('M5BAjVzWI1Y')]])};
-const ORD=[5,3,1,0,2,4,6],DROP=[0,52,52,108,108,166,166];
-$('ramas').innerHTML=ORD.map(k=>{const [n,d,its]=A.ramas[k];return `<div class="col${k?'':' core'}" style="--c:${COL[k]};margin-top:${DROP[k]}px" data-k="${k}"><div class="glass head"><i>${I.branch.toUpperCase()} ${k+1}</i>${k?'':`<em>${I.core}</em>`}<h3>${n}</h3><p>${d}</p></div>${its.map(([t,p],j)=>`<div class="glass it"><h4>${t}</h4><p>${p}</p>${THUMB[k+'-'+j]||''}</div>`).join('')}</div>`}).join('');
+const THUMB={'0-3':`<div class="mock"><a class="lap"><span class="scr"><img src="t/caso.jpg" alt=""></span><span class="base" style="display:block"></span></a><a class="mph" href="${YT}/shorts"><img src="t/sh.jpg" alt=""></a></div>`,
+'0-5':T('three',[['mi1'],['mi2'],['mi3'],['mi4'],['mi5'],['mi6']]),'0-6':T('one',[['pub',YT]]),
+'1-3':T('',[['ex1'],['ex2'],['ex3'],['ex4']]),'2-1':T('phone',[['sh',YT+'/shorts']]),
+'3-0':T('one',[['li',LI]]),'3-1':T('',[['car1',LI],['car2',LI],['car3',LI],['car4',LI]]),'5-2':T('three',[['apr1'],['apr2'],['apr3']])};
+const H=new URLSearchParams(location.search).get('layout')==='h';
+if(H){document.documentElement.classList.add('h');
+ const hero=document.createElement('div');hero.className='hero';const ht=document.createElement('div');document.querySelector('.duo').before(hero);ht.append(document.querySelector('h1'),$('lead'));hero.append(ht,document.querySelector('.duo'));
+ const band=document.createElement('div');band.className='band';$('stats').before(band);band.append($('stats'),$('chan').parentElement)}
+const ORD=[5,3,1,0,2,4,6],DROP=H?[0,36,36,72,72,108,108]:[0,52,52,108,108,166,166];
+const item=(k,j,[t,p])=>`<div class="glass it"><h4>${t}</h4><p>${p}</p>${THUMB[k+'-'+j]||''}</div>`;
+$('ramas').innerHTML=ORD.map(k=>{const [n,d,its]=A.ramas[k];return `<div class="col${k?'':' core'}" style="--c:${COL[k]};margin-top:${DROP[k]}px" data-k="${k}"><div class="glass head"><i>${I.branch.toUpperCase()} ${k+1}</i>${k?'':`<em>${I.core}</em>`}<h3>${n}</h3><p>${d}</p></div>${H&&!k?`<div class="cg"><div>${its.slice(0,4).map((x,j)=>item(k,j,x)).join('')}</div><div>${its.slice(4).map((x,j)=>item(k,j+4,x)).join('')}</div></div>`:its.map((x,j)=>item(k,j,x)).join('')}</div>`}).join('');
 function tree(){const w=$('ramas').getBoundingClientRect(),sv=$('tree'),cx=w.width/2;let g='';
  sv.setAttribute('viewBox',`0 0 ${w.width} ${w.height}`);sv.style.height=w.height+'px';
  document.querySelectorAll('.col').forEach(c=>{const k=+c.dataset.k,r=c.getBoundingClientRect(),x=r.left-w.left+r.width/2,y=r.top-w.top,col=COL[k];
