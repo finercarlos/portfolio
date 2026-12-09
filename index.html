@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carlos Caballero Panadero · Portfolio</title>
 <meta name="description" content="Sports photography, social media design, AI content and digital marketing." id="mdesc">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
@@ -687,6 +687,13 @@ button.btn{border:0;cursor:pointer}
 /* PC: «Portfolio · 2026» at the far right, so the tabs never cover it; page tabs centred like the floating ones */
 @media(min-width:1000px){.barr [data-t=year]{order:9;margin-left:4px}.hdr .tsw button{max-width:44px;transition:max-width .3s,min-width .3s,padding .3s,opacity .2s}.hdr.tabs .tsw button:not([aria-pressed=true]){max-width:0;min-width:0;padding-left:0;padding-right:0;opacity:0;overflow:hidden}#tabs{display:flex;width:fit-content;margin-left:auto;margin-right:auto}}
 @media(prefers-reduced-motion:reduce){.hdr *,.hdr::before{transition:none!important}}
+/* iPhone: the page runs edge to edge, behind the Dynamic Island or notch and the bottom bar, so the background never stops at a white strip; content keeps clear of them */
+html{background:var(--bg)}
+.page{padding-top:env(safe-area-inset-top);padding-bottom:calc(48px + env(safe-area-inset-bottom));padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right))}
+@media (hover:none),(max-width:600px){.bg{top:0;height:calc(100lvh + env(safe-area-inset-top) + env(safe-area-inset-bottom))}}
+#lbClose{top:calc(16px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right))}
+.lbw{padding-top:calc(56px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+#lb.tall .lbw{padding-top:calc(72px + env(safe-area-inset-top));padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
