@@ -681,11 +681,11 @@ button.btn{border:0;cursor:pointer}
 .hdr .in{position:relative;max-width:1120px;margin:0 auto;padding:0 max(5vw,16px);display:flex;align-items:center}
 .hdr .bar{width:100%;pointer-events:auto;transition:padding .3s cubic-bezier(.3,.7,.3,1)}
 .hdr.sc .bar{padding:13px 0}
-.hdr .bar [data-t=year]{transition:opacity .2s}
-.hdr.tabs .bar [data-t=year]{opacity:0}
 .hdr .dock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);opacity:0;visibility:hidden;transition:opacity .25s,transform .3s cubic-bezier(.34,1.3,.5,1),visibility 0s .25s;box-shadow:0 10px 26px -14px rgba(0,0,0,.4)}
 .hdr.tabs .dock{opacity:1;visibility:visible;transform:translate(-50%,-50%);pointer-events:auto;transition:opacity .25s,transform .3s cubic-bezier(.34,1.3,.5,1)}
 }
+/* PC: «Portfolio · 2026» at the far right, so the tabs never cover it; page tabs centred like the floating ones */
+@media(min-width:1000px){.barr [data-t=year]{order:9;margin-left:4px}.hdr .tsw button{max-width:44px;transition:max-width .3s,min-width .3s,padding .3s,opacity .2s}.hdr.tabs .tsw button:not([aria-pressed=true]){max-width:0;min-width:0;padding-left:0;padding-right:0;opacity:0;overflow:hidden}#tabs{display:flex;width:fit-content;margin-left:auto;margin-right:auto}}
 @media(prefers-reduced-motion:reduce){.hdr *,.hdr::before{transition:none!important}}
 </style>
 </head>
@@ -1004,7 +1004,8 @@ function setTheme(t,save){const r=document.documentElement;if(t==='auto'){delete
  if(save)try{t==='auto'?localStorage.removeItem('theme'):localStorage.setItem('theme',t)}catch(e){}}
 function themeLabels(){const L=T.ui.theme;tsw.setAttribute('aria-label',L[0]);tsw.querySelectorAll('[data-th]').forEach((b,k)=>{b.title=L[k+1];b.setAttribute('aria-label',L[k+1])})}
 setTheme(document.documentElement.dataset.mode||'auto');
-tsw.addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(b)setTheme(b.dataset.th,true)});
+/* while the floating tabs share the top bar, the theme switch shows only the current mode; a tap moves to the next one */
+tsw.addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;const k=['auto','light','dark'];setTheme(tsw.closest('.hdr.tabs')?k[(k.indexOf(b.dataset.th)+1)%3]:b.dataset.th,true)});
 document.getElementById('acts').addEventListener('click',e=>{if(e.target.closest('[data-cv]'))goRoom(e)});
 
 /* ── card: Instagram account menu ── */
