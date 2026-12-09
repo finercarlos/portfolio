@@ -651,6 +651,20 @@ footer{align-items:center}
 @media(min-width:601px){.cgrid{grid-template-columns:repeat(7,minmax(0,1fr))}}
 
 @media(max-width:600px){.cnums{grid-template-columns:auto auto auto;justify-content:space-between;gap:10px}.cnums b{font-size:clamp(23px,7.4vw,34px)}.cnums small{font-size:11px}}
+/* dark mode: deep tinted glows instead of pale grey patches, so grey text stays readable over them */
+.blob{opacity:light-dark(.85,1)}
+.b1{background:radial-gradient(circle,light-dark(#e6dcff,rgba(120,80,255,.30)),light-dark(#efe9ff55,rgba(120,80,255,.10)) 55%,transparent 70%)}
+.b2{background:radial-gradient(circle,light-dark(#d3ecff,rgba(40,130,255,.24)),light-dark(#e4f3ff55,rgba(40,130,255,.08)) 55%,transparent 70%)}
+.b3{background:radial-gradient(circle,light-dark(#ffe2ec,rgba(255,60,140,.20)),light-dark(#fff0f466,rgba(255,60,140,.06)) 55%,transparent 70%)}
+.b4{background:radial-gradient(circle,light-dark(#ddfff0,rgba(30,200,140,.16)),light-dark(#fff6e255,rgba(30,200,140,.05)) 55%,transparent 70%)}
+:root{--ink2:light-dark(#6b6b76,#b1b1ba)}
+/* stats card: compact band, big numbers */
+.cstat{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 28px;padding:16px 24px;border-radius:20px}
+.cnums{display:flex;gap:clamp(18px,3.2vw,40px);grid-template-columns:none}
+.cnums b{font-size:clamp(26px,3.6vw,42px)}
+.cnums small{font-size:12.5px;margin-top:3px}
+.cstat p{font-size:12px}
+@media(max-width:600px){.cstat{flex-direction:column;align-items:stretch;gap:8px;padding:12px 16px;border-radius:18px}.cnums{justify-content:space-between;gap:8px}.cnums b{font-size:clamp(22px,6.6vw,28px)}.cnums small{font-size:10.5px;margin-top:2px}.cstat p{font-size:10.5px}.cstat p svg{width:13px;height:13px}}
 </style>
 </head>
 <body>
@@ -695,7 +709,7 @@ footer{align-items:center}
 <tr><td align="center" style="border:1px solid rgba(142,142,147,.45);border-radius:16px;padding:9px 14px;font-size:13px;white-space:nowrap;">&#128233;&nbsp; <span style="color:#737378;">carlos.caballeropanadero@gmail.com</span></td></tr>
 </table></td></tr></table></template>
 
-<script src="lang.js?v=cdc9d4b1"></script>
+<script src="lang.js?v=980cfef9"></script>
 <script>
 {
 /* ── language: ?lang= link > saved choice > device language (es, fr, everything else en) ── */
@@ -747,7 +761,7 @@ const TABIC={fotografia:'camera',contenido:'play',diseno:'pen',proyectos:'folder
 const LAY={p42:'1/span 1;1/span 6|1/span 1;1/span 6|',p37:'2/span 1;1/span 6|2/span 1;1/span 6|50% 25%',p44:'3/span 1;1/span 6|3/span 1;1/span 6|50% 5%',p46:'1/span 1;7/span 6|4/span 1;1/span 6|45% 50%',p13:'2/span 1;7/span 6|5/span 1;1/span 6|',p12:'3/span 1;7/span 6|6/span 1;1/span 6|',p48:'1/span 1;13/span 6|1/span 1;7/span 6|',p22:'2/span 1;13/span 3|2/span 1;7/span 3|50% 40%',p30:'3/span 1;13/span 6|3/span 1;7/span 6|',p47:'2/span 1;16/span 6|2/span 1;10/span 6|40% 40%',p04:'1/span 1;19/span 3|1/span 1;13/span 3|',p21:'3/span 1;19/span 3|3/span 1;13/span 3|',p41:'1/span 1;22/span 8|1/span 1;16/span 8|46% 50%',p40:'2/span 1;22/span 8|2/span 1;16/span 8|',p45:'3/span 1;22/span 8|3/span 1;16/span 8|83% 50%',p36:'1/span 2;30/span 7|4/span 2;16/span 8|',p18:'3/span 1;30/span 7|6/span 1;16/span 8|50% 30%',p27:'1/span 1;37/span 7|4/span 1;7/span 9|50% 60%',p28:'2/span 2;37/span 7|5/span 2;7/span 9|50% 55%',p33:'1/span 1;44/span 6|1/span 1;24/span 6|50% 30%',p32:'2/span 1;44/span 6|2/span 1;24/span 6|50% 25%',p35:'3/span 1;44/span 6|3/span 1;24/span 6|',p43:'1/span 1;50/span 6|4/span 1;24/span 6|50% 30%',p07:'2/span 1;50/span 6|5/span 1;24/span 6|',p34:'3/span 1;50/span 6|6/span 1;24/span 6|'};
 const TAGS=['all','at','vp','eq','ar'];
 const CVF=[['es','ES','CV en español'],['en','EN','CV in English'],['fr','FR','CV en français']];
-const INFO={es:['abroadlink-es',2400,3653,'Proyecto_Carlos_x_AbroadLink_ES.pdf'],en:['abroadlink-en',2400,3523,'Project_Carlos_x_AbroadLink_EN.pdf'],fr:['abroadlink-fr',2400,3571,'Projet_Carlos_x_AbroadLink_FR.pdf']};
+const INFO={es:['abroadlink-es',2400,3771,'Proyecto_Carlos_x_AbroadLink_ES.pdf'],en:['abroadlink-en',2400,3721,'Project_Carlos_x_AbroadLink_EN.pdf'],fr:['abroadlink-fr',2400,4265,'Projet_Carlos_x_AbroadLink_FR.pdf']};
 const ABL={es:'https://abroadlink.com/es',en:'https://abroadlink.com/',fr:'https://abroadlink.com/'};
 const TOOLS=['Claude Code','HeyGen','DaVinci Resolve','Hyperframes','WhisperX','YouTube Studio','LinkedIn','Buffer','Google Sheets','Zoho CRM','Apollo','Chrome','FFmpeg','Python'];
 const YT='https://www.youtube.com/channel/UCGPNBSIi8DxGivCJYu03m_A';
@@ -893,7 +907,7 @@ const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lb
 /* the page behind an open photo does not scroll */
 let lockY=0;function lockScroll(){lockY=scrollY;const b=document.body.style;b.position='fixed';b.top=-lockY+'px';b.left=b.right='0'}
 lb.addEventListener('close',()=>{const b=document.body.style;b.position=b.top=b.left=b.right='';scrollTo({top:lockY,behavior:'instant'})});
-function open(k){const L=cur.list;idx=(k+L.length)%L.length;const[f,w,h,a]=L[idx],g=L[idx].g;lb.classList.toggle('one',L.length<2);lb.classList.toggle('grp',!!g);if(g){const n=g.filter(x=>x[0]).length;lbGrp.style.setProperty('--n',n);lbGrp.classList.toggle('one',n<2);lbGrp.innerHTML=g.map(([gf,gl])=>`<figure><img src="img/${gf}.webp" alt="${esc(a+(gl?' · '+gl:''))}">${gl?`<figcaption>${gl}</figcaption>`:''}</figure>`).join('')}lb.classList.toggle('tall',h/w>1.3);lbImg.classList.toggle('cut',f.startsWith('cut/'));lbImg.src=`img/${f}.${f.startsWith('cut/')?'webp':'jpg'}`;lbImg.alt=a;lbImg.width=w;lbImg.height=h;const tt=curId==='fotografia'?tit(f):'';const ca=curId==='fotografia'?tt:a;lbCap.textContent=(L.length<2?ca:`${ca?ca+' · ':''}${idx+1} ${T.ui.of} ${L.length}`);if(!lb.open){lockScroll();lb.showModal()}}
+function open(k){const L=cur.list;idx=(k+L.length)%L.length;const[f,w,h,a]=L[idx],g=L[idx].g;lb.classList.toggle('one',L.length<2);lb.classList.toggle('grp',!!g);if(g){const n=g.filter(x=>x[0]).length;lbGrp.style.setProperty('--n',n);lbGrp.classList.toggle('one',n<2);lbGrp.innerHTML=g.map(([gf,gl])=>`<figure><img src="img/${gf}.webp" alt="${esc(a+(gl?' · '+gl:''))}">${gl?`<figcaption>${gl}</figcaption>`:''}</figure>`).join('')}lb.classList.toggle('tall',f.startsWith('abroadlink'));lbImg.classList.toggle('cut',f.startsWith('cut/'));lbImg.src=`img/${f}.${f.startsWith('cut/')?'webp':'jpg'}`;lbImg.alt=a;lbImg.width=w;lbImg.height=h;const tt=curId==='fotografia'?tit(f):'';const ca=curId==='fotografia'?tt:a;lbCap.textContent=(L.length<2?ca:`${ca?ca+' · ':''}${idx+1} ${T.ui.of} ${L.length}`);if(!lb.open){lockScroll();lb.showModal()}}
 let dlr=null;window.claude?.use?.('downloads').then(d=>{dlr=d}).catch(()=>{});
 room.addEventListener('click',e=>{
  const ls=e.target.closest('[data-less]');if(ls){const d=ls.closest('details');d.open=false;const sm=d.querySelector('summary');sm.scrollIntoView({behavior:'smooth',block:'center'});return}
@@ -921,7 +935,7 @@ let ro;
 function fit(){const s=document.getElementById('sig');if(!s)return;const w=s.parentElement.clientWidth-36,z=Math.min(1,w/564);s.style.transform=`scale(${z})`;s.style.height=(s.firstElementChild.offsetHeight*z)+'px'}
 function show(id,keepFilter){
  if(id==='arte')id='fotografia';
- id=ROOMS.includes(id)?id:ROOMS[0];if(!keepFilter&&id!==curId){filt='all';allPh=false}curId=id;
+ id=ROOMS.includes(id)?id:ROOMS[0];if(!keepFilter&&id!==curId){filt='all'}curId=id;
  document.querySelectorAll('#tabs a,#dock a').forEach(a=>a.dataset.id===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  placeInd();
  const I=INFO[lang];
