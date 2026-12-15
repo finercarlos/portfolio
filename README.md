@@ -22,7 +22,7 @@ The site opens in the visitor's device language: Spanish or French when the devi
 
 ## Editing text
 
-Change the words in `lang.js`; the page picks them up on reload. To regenerate the infographic after editing its text, open `al/infografia.html?lang=es` (or `en`, `fr`) in Chrome at 2000 px wide and capture it.
+Change the words in `lang.js`; the page picks them up on reload. To regenerate the infographic after editing its text, open `al/infografia.html?lang=es&static` (or `en`, `fr`) in Chrome at 2000 px wide and capture it. `static` turns the animation off so every card is visible in the capture.
 
 ## Publishing
 
