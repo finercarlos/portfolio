@@ -739,7 +739,7 @@ html{background:var(--bg)}
 <tr><td align="center" style="border:1px solid rgba(142,142,147,.45);border-radius:16px;padding:9px 14px;font-size:13px;white-space:nowrap;">&#128233;&nbsp; <span style="color:#737378;">carlos.caballeropanadero@gmail.com</span></td></tr>
 </table></td></tr></table></template>
 
-<script src="lang.js?v=980cfef9"></script>
+<script src="lang.js?v=5809e739"></script>
 <script>
 {
 /* ── language: ?lang= link > saved choice > device language (es, fr, everything else en) ── */
@@ -861,7 +861,7 @@ const projects=()=>{const A=T.al,P=T.projects,I=INFO[lang];return `<div class="p
 <p class="duo"><img src="assets/foto.jpg" alt="">${A.duo}</p></div>
 <button class="cover" type="button" data-k="0" aria-label="${esc(A.coverAria)}"><img src="img/abroadlink2-cover-${lang}.jpg" width="1600" height="840" alt="${esc(A.infoAlt)}"><span>${A.cover}</span></button></div>
 <div class="stats">${A.stats.map(([b,p,sm])=>`<div class="stat"><b>${b}</b><p>${p}<small>${sm}</small></p></div>`).join('')}</div>
-<details class="more"><summary><span class="btn o"><span data-more>${T.ui.more}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span><a class="btn" data-dl href="al/${I[3]}" download target="_blank" rel="noopener">${DL}<span>${A.pdf}</span></a></summary>
+<details class="more"><summary><span class="btn o"><span data-more>${T.ui.more}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></span><a class="btn o" href="al/infografia.html?lang=${lang}${wideInfo.matches?'&layout=h':''}" target="_blank" rel="noopener"><span>${A.interactive}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="btn" data-dl href="al/${I[3]}" download target="_blank" rel="noopener">${DL}<span>${A.pdf}</span></a></summary>
 <div class="moreb">
 <div><p class="sub">${A.branches}</p><ol class="rl">${A.ramas.map(([n,d],k)=>`<li><i>0${k+1}</i><b>${n}</b><span>${d}</span></li>`).join('')}</ol></div>
 <div class="alf"><div><p class="sub">${A.tools}</p><div class="tags">${TOOLS.map(t=>`<span>${t}</span>`).join('')}</div></div>
