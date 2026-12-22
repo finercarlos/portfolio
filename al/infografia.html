@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1350">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proyecto Carlos × AbroadLink</title>
 <style>
 /* Proyecto Carlos × AbroadLink — same language as the calling card: paper, frosted glass, chrome rims, quiet ink */
@@ -123,6 +123,43 @@ footer span{display:block;margin-top:3px;font-size:11.5px;color:var(--ink2)}
 .glass,.chip{border:1.2px solid transparent}
 .glass{background:linear-gradient(180deg,#fff,#f8f8fb 50%,#fbfbfd) padding-box,var(--chrome) border-box}
 .chip{background:linear-gradient(#fff,#fff) padding-box,var(--chrome) border-box}
+@media screen and (min-width:1350px){html,.h{width:auto}body{margin:0 auto}}
+/* En pantallas más estrechas que la lámina (1350 px) todo se recoloca; el PDF y la lámina no cambian */
+@media screen and (max-width:1349px){
+html,body{width:auto}
+.sheet{width:auto;padding:28px clamp(16px,4vw,48px) 48px}
+h1{font-size:clamp(38px,7.4vw,88px);white-space:normal;text-wrap:balance}
+.lead{width:auto;max-width:660px;font-size:16px;line-height:1.5}
+.stats,.tools{width:auto;max-width:1044px}
+.chan{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chan small,.chan b{white-space:normal}.chan small{font-size:11px}.chan b{font-size:13px}
+.tools{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px 12px}.tools span{font-size:13px}.tools img{width:18px;height:18px}
+.tree{display:none}
+.ramas{display:block;columns:3 280px;column-gap:14px;padding-top:28px}
+.col{margin:0 0 22px!important;break-inside:avoid}
+.col.core{column-span:all;break-inside:auto}
+.core .cg,.h .cg{display:grid}
+.eyebrow{font-size:11.5px;letter-spacing:.2em}
+.chip,.who small,.top time{font-size:12.5px}
+.stat small{font-size:12px}
+.head p,.core .head p{font-size:14px}.head h3{font-size:20px}.head i{font-size:11px}.core .head em{font-size:12px}
+.it h4,.core .it h4{font-size:15px}.it p,.core .it p{font-size:13.5px;line-height:1.45}
+.th.phone{grid-template-columns:120px}
+footer b{font-size:17px}footer span{font-size:13px}
+}
+@media screen and (min-width:760px) and (max-width:1349px){
+.col.core{display:block;columns:2;column-gap:14px}
+.col.core .head{column-span:all;margin-bottom:12px}.col.core .it{break-inside:avoid;margin-bottom:10px}
+}
+@media screen and (max-width:759px){
+.top{flex-wrap:wrap;gap:6px 14px}.top .eyebrow{order:3;width:100%;letter-spacing:.14em}
+.who{width:auto;flex:0 1 130px}.av{width:88px;height:88px}.av svg{width:46px;height:46px}.who b{font-size:17px}
+.link{flex:1;width:auto;min-width:64px;margin-top:32px}
+.stats{grid-template-columns:minmax(0,1fr);gap:12px}.stat{padding:18px}.stat b{font-size:50px}.stat p{margin-top:6px}
+.chan{grid-template-columns:repeat(2,minmax(0,1fr))}.chan a{min-height:52px}
+.b1,.b2,.b3,.b4,.b5{width:480px;height:480px}
+.blob.b3{left:-60px}
+}
 </style>
 </head>
 <body>
@@ -174,11 +211,11 @@ const THUMB={'0-3':`<div class="mock"><a class="lap"><span class="scr"><img src=
 '0-5':T('three',[['mi1'],['mi2'],['mi3'],['mi4'],['mi5'],['mi6']]),'0-6':T('one',[['pub',YT]]),
 '1-3':T('',[['ex1'],['ex2'],['ex3'],['ex4']]),'2-1':T('phone',[['sh',YT+'/shorts']]),
 '3-0':T('one',[['li',LI]]),'3-1':T('',[['car1',LI],['car2',LI],['car3',LI],['car4',LI]]),'5-2':T('three',[['apr1'],['apr2'],['apr3']])};
-const H=new URLSearchParams(location.search).get('layout')==='h';
+const H=new URLSearchParams(location.search).get('layout')==='h'&&(matchMedia('print').matches||innerWidth>=1900);
 if(H){document.documentElement.classList.add('h');
  const hero=document.createElement('div');hero.className='hero';const ht=document.createElement('div');document.querySelector('.duo').before(hero);ht.append(document.querySelector('h1'),$('lead'));hero.append(ht,document.querySelector('.duo'));
  const band=document.createElement('div');band.className='band';$('stats').before(band);band.append($('stats'),$('chan').parentElement)}
-const ORD=[5,3,1,0,2,4,6],DROP=H?[0,36,36,72,72,108,108]:[0,52,52,108,108,166,166];
+const ORD=innerWidth<1350&&!matchMedia('print').matches?[0,1,2,3,4,5,6]:[5,3,1,0,2,4,6],DROP=H?[0,36,36,72,72,108,108]:[0,52,52,108,108,166,166];
 const item=(k,j,[t,p])=>`<div class="glass it"><h4>${t}</h4><p>${p}</p>${THUMB[k+'-'+j]||''}</div>`;
 $('ramas').innerHTML=ORD.map(k=>{const [n,d,its]=A.ramas[k];return `<div class="col${k?'':' core'}" style="--c:${COL[k]};margin-top:${DROP[k]}px" data-k="${k}"><div class="glass head"><i>${I.branch.toUpperCase()} ${k+1}</i>${k?'':`<em>${I.core}</em>`}<h3>${n}</h3><p>${d}</p></div>${H&&!k?`<div class="cg"><div>${its.slice(0,4).map((x,j)=>item(k,j,x)).join('')}</div><div>${its.slice(4).map((x,j)=>item(k,j+4,x)).join('')}</div></div>`:its.map((x,j)=>item(k,j,x)).join('')}</div>`}).join('');
 function tree(){const w=$('ramas').getBoundingClientRect(),sv=$('tree'),cx=w.width/2;let g='';

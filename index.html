@@ -692,6 +692,8 @@ html{background:var(--bg)}
 .page{padding-top:env(safe-area-inset-top);padding-bottom:calc(48px + env(safe-area-inset-bottom));padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right))}
 @media (hover:none),(max-width:600px){.bg{top:0;height:calc(100lvh + env(safe-area-inset-top) + env(safe-area-inset-bottom))}}
 #lbClose{top:calc(16px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right))}
+/* móvil: el subtítulo se lee entero y la recomendación baja al final, para que las secciones se vean sin bajar */
+@media(max-width:600px){.pc-sub{white-space:normal;overflow:visible;text-wrap:balance}.page>.quote{margin:28px 0 0}}
 .lbw{padding-top:calc(56px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #lb.tall .lbw{padding-top:calc(72px + env(safe-area-inset-top));padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 </style>
@@ -772,6 +774,10 @@ const IC={
 const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 const DL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.2-4.2M12 15l4.2-4.2M5 19.5h14"/></svg>';
 const X=(u,t,c='btn o')=>`<a class="${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`;
+
+/* en el móvil la recomendación va después de las secciones */
+{const q=document.getElementById('quote'),intro=document.querySelector('.hero .intro'),foot=document.querySelector('.page>footer'),mq=matchMedia('(max-width:600px)');
+const place=()=>mq.matches?foot.before(q):intro.before(q);place();mq.addEventListener('change',place)}
 
 /* ── data that is the same in every language ── */
 const ROLES=[
@@ -932,9 +938,8 @@ function deck(dk){const cs=[...dk.querySelectorAll('.card')],sib=[...dk.parentEl
 const TI={p42:['EUSA Beach',2025],p37:['EUSA Beach',2025],p44:['EUSA Beach',2025],p46:['Sub 20 Clubes',2025],p13:['Sub 20 Clubes',2025],p12:['Sub 20 Clubes',2025],p48:['Dani Rodríguez',2025],p22:['Manu Arroyo',2025],p30:['Manu Arroyo',2025],p47:['Sub 20 Clubes',2025],p04:['CEUS Fútbol',2026],p21:['CDU UGR Rugby',2024],p41:['EUSA Beach',2025],p40:['EUSA Beach',2025],p45:['EUSA Beach',2025],p36:['EUSA Beach',2025],p18:['EUSA Beach',2025],p27:['Jakob Ingebrigtsen',2024],p28:['Jakob Ingebrigtsen + Andreas Almgren',2024],p33:['EUSA Beach',2025],p32:['Claudia Rodríguez',2024],p35:['EUSA Beach',2025],p43:['EUSA Beach',2025],p07:['Sub 20 Clubes',2025],p34:['EUSA Beach',2025]};
 const tit=f=>TI[f]?TI[f].filter(Boolean).join(' · '):'';
 const PHLESS=()=>`<div class="lessw"><button type="button" class="btn o" data-phless>${T.ui.less}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>`;
-const gallery=id=>{if(id==='diseno')return design();const g=G[id],pre=[],L=g.map(([f,w,h])=>[f,w,h,T.alt[f]]);cur={list:pre.concat(L)};const cap=id==='diseno',ph=id==='fotografia';
- return (id==='diseno'?jag():'')
- +(ph?'<div class="mapw">':'')+`<div class="gal${cap?' dz':''}${ph?' map'+(allPh?'':' cut'):''}">${L.map(([f,w,h,a],k)=>{const mp=ph&&LAY[f],[mm,dd,o]=mp?mp.split('|'):[],[mc,mr]=mm?mm.split(';'):[],[dc,dr]=dd?dd.split(';'):[],hid=mp?((parseInt(mr)>=22?' mh':'')+(parseInt(dr)>=16?' dh':'')).trim():'',t=ph?tit(f):'';return `<figure${hid?` class="${hid}"`:''}${mp?` style="--mc:${mc};--mr:${mr};--dc:${dc};--dr:${dr}"`:''}><button type="button" data-k="${k+pre.length}" aria-label="${esc(T.ui.zoom+': '+(t?t+'. ':'')+a)}"><img src="img/${f}.jpg" width="${w}" height="${h}" alt="${esc(a)}"${o?` style="object-position:${o}"`:''} loading="${k<10?'eager':'lazy'}" decoding="async">${t?`<span class="ttl">${esc(t)}</span>`:''}</button>${cap?`<figcaption>${T.cap[f]}</figcaption>`:''}</figure>`}).join('')}</div>`+(ph?(allPh?PHLESS():`<div class="seeall"><button type="button" class="glass sab" data-all>${T.ui.showAll.replace('{n}',L.length)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>`)+'</div>':'')
+const gallery=id=>{if(id==='diseno')return design();const g=G[id],pre=[],L=g.map(([f,w,h])=>[f,w,h,T.alt[f]]);cur={list:pre.concat(L)};const ph=id==='fotografia';
+ return (ph?'<div class="mapw">':'')+`<div class="gal${ph?' map'+(allPh?'':' cut'):''}">${L.map(([f,w,h,a],k)=>{const mp=ph&&LAY[f],[mm,dd,o]=mp?mp.split('|'):[],[mc,mr]=mm?mm.split(';'):[],[dc,dr]=dd?dd.split(';'):[],hid=mp?((parseInt(mr)>=22?' mh':'')+(parseInt(dr)>=16?' dh':'')).trim():'',t=ph?tit(f):'';return `<figure${hid?` class="${hid}"`:''}${mp?` style="--mc:${mc};--mr:${mr};--dc:${dc};--dr:${dr}"`:''}><button type="button" data-k="${k+pre.length}" aria-label="${esc(T.ui.zoom+': '+(t?t+'. ':'')+a)}"><img src="img/${f}.jpg" width="${w}" height="${h}" alt="${esc(a)}"${o?` style="object-position:${o}"`:''} loading="${k<10?'eager':'lazy'}" decoding="async">${t?`<span class="ttl">${esc(t)}</span>`:''}</button></figure>`}).join('')}</div>`+(ph?(allPh?PHLESS():`<div class="seeall"><button type="button" class="glass sab" data-all>${T.ui.showAll.replace('{n}',L.length)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>`)+'</div>':'')
 };
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap'),lbGrp=document.getElementById('lbGrp');
 /* the page behind an open photo does not scroll */
